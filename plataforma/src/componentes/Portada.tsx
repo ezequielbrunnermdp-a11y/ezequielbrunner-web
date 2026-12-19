@@ -1,143 +1,185 @@
 'use client';
-// Portada: nombre monumental asimétrico, retrato con luz que sigue al cursor y la intro de
-// partículas (una vez por sesión). El retrato es la foto real, sin retoques de rasgos.
-import { gsap } from 'gsap';
-import Link from 'next/link';
-import { useEffect, useRef } from 'react';
-import { ejecutarIntro, introYaVista } from '@/experience/intro';
-import { useExperiencia } from './Experiencia';
+// Portada: una pieza de titanio en un espacio negro, iluminada como en una galería. Al
+// desplazarse, el anillo de tres caras se funde en una gota de metal líquido que refleja el
+// nombre. El texto vive en el HTML (siempre legible, accesible e indexable); el lienzo es
+// decoración. Sin WebGL, con «reducir movimiento» o en equipos lentos queda un póster fijo.
+import { useEffect, useRef, useState } from 'react';
+import type { Calidad, MotorEscultura } from '@/escultura/motor';
 
-interface Props {
+type Eje = { numero: string; titulo: string; detalle: string };
+
+type Props = {
   nombre: string;
   frase: string;
-  areas: string[];
   ubicacion: string;
   coordenadas: string;
+  ejes: Eje[];
+};
+
+type Modo = 'cargando' | 'webgl' | 'poster';
+
+function calidadInicial(): Calidad {
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  if (nav.connection?.saveData) return 'baja';
+  const memoria = nav.deviceMemory ?? 4;
+  const nucleos = nav.hardwareConcurrency ?? 4;
+  if (matchMedia('(pointer: coarse)').matches) return memoria >= 6 && nucleos >= 6 ? 'media' : 'baja';
+  return memoria >= 8 && nucleos >= 8 ? 'alta' : 'media';
 }
 
-function Letras({ texto }: { texto: string }) {
-  return (
-    <>
-      {[...texto].map((c, i) => (
-        <span className="letra" key={i}>
-          {c}
-        </span>
-      ))}
-    </>
-  );
-}
+const limitar = (v: number) => Math.min(1, Math.max(0, v));
 
-export default function Portada({ nombre, frase, areas, ubicacion, coordenadas }: Props) {
-  const { escenario, calidad, listo, desplazarA } = useExperiencia();
-  const raiz = useRef<HTMLElement>(null);
-  const hecho = useRef(false);
+export default function Portada({ nombre, frase, ubicacion, coordenadas, ejes }: Props) {
+  const seccion = useRef<HTMLElement>(null);
+  const escena = useRef<HTMLDivElement>(null);
+  const lienzo = useRef<HTMLCanvasElement>(null);
+  const [modo, setModo] = useState<Modo>('cargando');
+  const [quieta, setQuieta] = useState(false);
+  const partes = nombre.trim().split(/\s+/);
 
   useEffect(() => {
-    if (!listo || hecho.current || !raiz.current) return;
-    hecho.current = true;
-    const html = document.documentElement;
-    const el = raiz.current;
-    const filas = [...el.querySelectorAll<HTMLElement>('[data-letras]')];
-    const reducido = !!calidad?.reducido;
+    const sec = seccion.current;
+    const esc = escena.current;
+    const cv = lienzo.current;
+    if (!sec || !esc || !cv) return;
+    const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setQuieta(reducido);
+    let motor: MotorEscultura | null = null;
+    let vivo = true;
+    let pendiente = 0;
+    const oyentes = new AbortController();
+    const { signal } = oyentes;
 
-    const mostrar = (conIntro: boolean) => {
-      html.classList.remove('intro');
-      if (reducido) return;
-      const letras = el.querySelectorAll('.letra');
-      if (conIntro) gsap.from(letras, { opacity: 0, duration: 0.9, stagger: 0.025, ease: 'power2.out' });
-      else gsap.from(letras, { yPercent: 105, opacity: 0, duration: 1.2, stagger: 0.035, ease: 'expo.out' });
-      gsap.from(el.querySelector('.portada-retrato'), { y: 60, opacity: 0, duration: 1.6, ease: 'expo.out', delay: 0.15 });
-      gsap.from(el.querySelectorAll('.portada-pie > *'), { y: 24, opacity: 0, duration: 1.1, stagger: 0.08, ease: 'expo.out', delay: 0.35 });
+    const aPoster = () => {
+      if (!vivo) return;
+      motor?.destruir();
+      motor = null;
+      setModo('poster');
+      sec.dataset.listo = '1';
     };
 
-    const conIntro = !!escenario && !reducido && html.classList.contains('intro') && !introYaVista();
-    if (conIntro) {
-      // el botón vive fuera de React: la intro lo quita al terminar
-      const omitir = document.createElement('button');
-      omitir.type = 'button';
-      omitir.className = 'omitir';
-      omitir.textContent = 'Omitir intro';
-      document.body.appendChild(omitir);
-      void ejecutarIntro({ escenario: escenario!, letras: () => filas, mostrar: () => mostrar(true), omitir });
-    } else {
-      html.classList.remove('intro');
-      if (escenario) {
-        escenario.setModo('campo');
-        escenario.irA(escenario.campo(), 1.6, { escalonado: 0.8, vuelo: 2.5 });
+    // avance del recorrido: 0 → 1 mientras la pieza se transforma; después el papel la cubre
+    const medir = () => {
+      pendiente = 0;
+      const r = sec.getBoundingClientRect();
+      const alto = esc.offsetHeight || window.innerHeight;
+      const recorrido = Math.max(1, sec.offsetHeight - alto * 2);
+      const avance = reducido ? 0 : limitar(-r.top / recorrido);
+      const cubierta = limitar((-r.top - recorrido) / alto);
+      sec.style.setProperty('--p', avance.toFixed(4));
+      sec.style.setProperty('--cubierta', cubierta.toFixed(4));
+      if (motor) {
+        motor.objetivo.scroll = avance;
+        motor.setVisible(cubierta < 0.995 && r.bottom > 0);
       }
-      mostrar(false);
-    }
-  }, [listo, escenario, calidad]);
-
-  // luz y paralaje del retrato con el puntero (solo con mouse)
-  useEffect(() => {
-    if (!listo || !calidad || calidad.tactil || calidad.reducido) return;
-    const retrato = raiz.current?.querySelector<HTMLElement>('.portada-retrato');
-    if (!retrato) return;
-    const mover = (ev: PointerEvent) => {
-      const nx = ev.clientX / innerWidth - 0.5;
-      const ny = ev.clientY / innerHeight - 0.5;
-      retrato.style.setProperty('--px', `${(-nx * 18).toFixed(1)}px`);
-      retrato.style.setProperty('--py', `${(-ny * 10).toFixed(1)}px`);
-      const r = retrato.getBoundingClientRect();
-      retrato.style.setProperty('--lx', `${(((ev.clientX - r.left) / r.width) * 100).toFixed(0)}%`);
-      retrato.style.setProperty('--ly', `${(((ev.clientY - r.top) / r.height) * 100).toFixed(0)}%`);
     };
-    addEventListener('pointermove', mover, { passive: true });
-    return () => removeEventListener('pointermove', mover);
-  }, [listo, calidad]);
+    const pedir = () => {
+      if (!pendiente) pendiente = requestAnimationFrame(medir);
+    };
+
+    const iniciar = async () => {
+      try {
+        const { MotorEscultura } = await import('@/escultura/motor');
+        if (!vivo) return;
+        const fuente = getComputedStyle(document.documentElement).getPropertyValue('--f-sans').trim() || 'system-ui, sans-serif';
+        motor = new MotorEscultura(cv, {
+          calidad: calidadInicial(),
+          nombre: nombre.toUpperCase(),
+          fuente,
+          alFallar: aPoster,
+          alDibujar: () => {
+            if (!vivo) return;
+            setModo('webgl');
+            sec.dataset.listo = '1';
+          },
+        });
+        if (reducido) {
+          motor.fotograma({ scroll: 0, intro: 1, punteroX: 0.15, punteroY: -0.1 });
+          return;
+        }
+        medir();
+        motor.iniciar();
+      } catch (e) {
+        console.warn('[portada] sin WebGL2; se muestra el póster', e);
+        aPoster();
+      }
+    };
+
+    window.addEventListener('scroll', pedir, { passive: true, signal });
+    window.addEventListener('resize', pedir, { signal });
+    if (!reducido) {
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          const x = (e.clientX / window.innerWidth) * 2 - 1;
+          const y = (e.clientY / window.innerHeight) * 2 - 1;
+          sec.style.setProperty('--bx', `${(50 + x * 32).toFixed(1)}%`);
+          if (motor) {
+            motor.objetivo.punteroX = x;
+            motor.objetivo.punteroY = -y;
+            motor.interaccion();
+          }
+        },
+        { passive: true, signal },
+      );
+    }
+    medir();
+    // la escultura se carga después del primer pintado: el texto aparece primero
+    const espera = 'requestIdleCallback' in window ? (cb: () => void) => window.requestIdleCallback(cb, { timeout: 600 }) : (cb: () => void) => window.setTimeout(cb, 120);
+    espera(() => void iniciar());
+
+    return () => {
+      vivo = false;
+      oyentes.abort();
+      cancelAnimationFrame(pendiente);
+      motor?.destruir();
+    };
+  }, [nombre]);
 
   return (
-    <section className="portada" aria-labelledby="portada-titulo" ref={raiz}>
-      <div className="portada-luz portada-capa" aria-hidden="true" />
-      <div className="portada-haz portada-capa" aria-hidden="true" />
-      <h1 className="portada-nombre" id="portada-titulo" aria-label={nombre}>
-        <span className="r1" data-letras="">
-          <Letras texto="Ezequiel" />
-        </span>{' '}
-        <span className="r2" data-letras="">
-          <Letras texto="Brunner" />
-        </span>
-      </h1>
-      <div className="portada-retrato portada-capa" style={{ '--mascara': 'url(/img/retrato-recorte-697.webp)' } as React.CSSProperties}>
-        <img
-          src="/img/retrato-recorte-697.webp"
-          srcSet="/img/retrato-recorte-480.webp 480w, /img/retrato-recorte-697.webp 697w"
-          sizes="(max-width: 760px) 60vw, 40vw"
-          alt="Retrato de Ezequiel Brunner"
-          width={697}
-          height={1046}
-          fetchPriority="high"
-        />
-        <span className="brillo" aria-hidden="true" />
-      </div>
-      <div className="portada-pie portada-capa">
-        <p className="portada-frase">{frase}</p>
-        <p className="portada-areas">
-          {areas.map((a, i) => (
-            <span key={a}>
-              {i > 0 ? ' · ' : ''}
-              <b>{a}</b>
-            </span>
+    <section ref={seccion} className={`portada${quieta ? ' portada--quieta' : ''}`} data-tema="oscuro" data-modo={modo} aria-label="Portada">
+      <div ref={escena} className="portada__escena">
+        <canvas ref={lienzo} className="portada__lienzo" aria-hidden="true" />
+        {modo === 'poster' ? (
+          <picture className="portada__poster" aria-hidden="true">
+            <source media="(orientation: portrait)" srcSet="/img/portada/poster-vertical.webp" />
+            <img src="/img/portada/poster-horizontal.webp" alt="" decoding="async" />
+          </picture>
+        ) : null}
+        <noscript>
+          <picture className="portada__poster">
+            <source media="(orientation: portrait)" srcSet="/img/portada/poster-vertical.webp" />
+            <img src="/img/portada/poster-horizontal.webp" alt="" />
+          </picture>
+        </noscript>
+        <div className="portada__velo" aria-hidden="true" />
+
+        <div className="portada__texto contenedor">
+          <h1 className="portada__nombre display">
+            {partes.map((p, i) => (
+              <span className="portada__linea" key={p + i} style={{ ['--i' as string]: i }}>
+                <span className="portada__metal">{p}</span>
+                {i < partes.length - 1 ? ' ' : null}
+              </span>
+            ))}
+          </h1>
+          <p className="portada__frase">{frase}</p>
+        </div>
+
+        <ol className="portada__ejes contenedor" role="list" aria-label="Áreas de trabajo">
+          {ejes.map((e, i) => (
+            <li key={e.numero} style={{ ['--k' as string]: i }}>
+              <span className="portada__eje-numero">{e.numero}</span>
+              <span className="portada__eje-titulo">{e.titulo}</span>
+              <span className="portada__eje-detalle">{e.detalle}</span>
+            </li>
           ))}
-        </p>
-        <div className="portada-lugar">
-          <span className="lugar">{ubicacion}</span>
-          <span className="coords">{coordenadas}</span>
-          <Link
-            className="portada-bajar"
-            href="/#indice"
-            onClick={(e) => {
-              const destino = document.getElementById('indice');
-              if (destino) {
-                e.preventDefault();
-                desplazarA(destino);
-              }
-            }}
-          >
-            <i />
-            Explorar
-          </Link>
+        </ol>
+
+        <div className="portada__base contenedor" aria-hidden="true">
+          <span>{ubicacion}</span>
+          <span className="portada__indicador" />
+          <span>{coordenadas}</span>
         </div>
       </div>
     </section>

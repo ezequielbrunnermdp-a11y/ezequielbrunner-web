@@ -22,7 +22,7 @@
     "ambito": "Gastronomía",
     "titulo": "Puerto de Palos: del salón a la gerencia",
     "texto": "Ingreso como supervisor gastronómico en el Casino Central en marzo de 2023 y crecimiento hacia la gerencia. Barras para eventos multitudinarios con equipos de hasta 135 personas.",
-    "foto": "equipo"
+    "foto": "/img/equipo-bn-1080.webp"
   },
   {
     "id": "puerto-2024",
@@ -31,7 +31,7 @@
     "ambito": "Gastronomía",
     "titulo": "Más sucursales y una planta de producción",
     "texto": "Se suman a la gestión la sucursal del Centro Comercial del Puerto y la planta de panificados.",
-    "foto": "operacion"
+    "foto": "/img/operacion-bn-1080.webp"
   },
   {
     "id": "formacion-2024",

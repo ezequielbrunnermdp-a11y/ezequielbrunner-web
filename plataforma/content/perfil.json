@@ -3,21 +3,41 @@
   "nombreCompleto": "Germán Ezequiel Brunner",
   "ubicacion": "Mar del Plata, Argentina",
   "coordenadas": "38°00′ S · 57°33′ O",
-  "areas": ["Gestión empresarial", "Derecho", "Inteligencia artificial"],
-  "frase": "Entender el presente. Anticipar el futuro.",
+  "areas": [
+    "Inteligencia artificial",
+    "Innovación tecnológica",
+    "Gestión empresarial",
+    "Dirección de operaciones gastronómicas",
+    "Automatización de procesos",
+    "Derecho y doctrina jurídica",
+    "Investigación y publicaciones"
+  ],
+  "frase": "Inteligencia artificial, gestión y pensamiento jurídico.",
   "rol": "Gerente de operaciones gastronómicas",
   "estudios": "Estudiante de Abogacía · Universidad Kennedy",
-  "descripcionCorta": "Gestión empresarial, derecho e inteligencia artificial, desde Mar del Plata.",
+  "descripcionCorta": "Inteligencia artificial, gestión y pensamiento jurídico. Mar del Plata, Argentina.",
   "bio": [
     "Soy Ezequiel Brunner y vivo en Mar del Plata. Hace más de quince años que trabajo en gastronomía: empecé como encargado de barra en shows musicales y hoy conduzco operaciones con equipos grandes, sucursales y producción.",
     "En paralelo estudio Abogacía en la Universidad Kennedy. Me interesan el derecho laboral, el derecho empresarial y la responsabilidad civil, y escribo sobre cómo la inteligencia artificial cambia la manera de decidir en el Estado y en las empresas. Esos trabajos se publicaron en SAIJ y en medios de Argentina, Chile y España; uno de ellos fue incluido en un dossier de la Biblioteca del Congreso de la Nación.",
     "También desarrollo herramientas tecnológicas para la operación diaria: automatizaciones, tableros y aplicaciones que ordenan la información para que las personas decidan mejor."
   ],
   "datos": [
-    { "k": "Base", "v": "Mar del Plata, Argentina" },
-    { "k": "Gastronomía", "v": "Más de 15 años en operaciones, con equipos de hasta 135 personas en eventos de gran escala" },
-    { "k": "Formación", "v": "Abogacía en la Universidad Kennedy (en curso) · Análisis de sistemas · Gerenciamiento gastronómico" },
-    { "k": "Intereses", "v": "Derecho laboral, derecho empresarial, responsabilidad civil, inteligencia artificial y automatización de procesos" }
+    {
+      "k": "Base",
+      "v": "Mar del Plata, Argentina"
+    },
+    {
+      "k": "Gastronomía",
+      "v": "Más de 15 años en operaciones, con equipos de hasta 135 personas en eventos de gran escala"
+    },
+    {
+      "k": "Formación",
+      "v": "Abogacía en la Universidad Kennedy (en curso) · Análisis de sistemas · Gerenciamiento gastronómico"
+    },
+    {
+      "k": "Intereses",
+      "v": "Derecho laboral, derecho empresarial, responsabilidad civil, inteligencia artificial y automatización de procesos"
+    }
   ],
   "aclaracion": "Estudiante de Abogacía: no ejerce como abogado ni ofrece asesoramiento jurídico.",
   "enlaces": {
@@ -27,7 +47,7 @@
     "instagram": null
   },
   "fotos": {
-    "retrato": "retrato-bn.webp",
-    "retratoRecorte": "retrato-recorte.webp"
+    "retrato": "/img/retrato-bn-697.webp",
+    "retratoChico": "/img/retrato-bn-480.webp"
   }
 }

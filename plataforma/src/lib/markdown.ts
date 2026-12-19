@@ -28,13 +28,22 @@ export function markdownAHtml(md: string): string {
   return marked.parse(md ?? '', { async: false }) as string;
 }
 
-/** Texto plano (para descripciones y tiempo de lectura). */
+// negrita, cursiva, tachado y código en línea: queda el texto de adentro
+const ENFASIS = /(\*\*|__|~~|\*|_|`)(?=\S)([^\n]*?\S)\1/g;
+
+/** Texto plano (para descripciones y tiempo de lectura). Saca las marcas de Markdown sin tocar
+ *  los guiones ni los asteriscos que son parte del texto ("decision-making", "2 * 3"). */
 export function textoPlano(md: string): string {
   return (md ?? '')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[#>*_`~-]+/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/^[ \t]*(?:[-*_][ \t]*){3,}$/gm, ' ')
+    .replace(/^[ \t]*(?:>[ \t]?)+/gm, '')
+    .replace(/^[ \t]*(?:#{1,6}|[-*+]|\d{1,3}[.)])[ \t]+/gm, '')
+    .replace(ENFASIS, '$2')
+    .replace(ENFASIS, '$2')
     .replace(/\s+/g, ' ')
     .trim();
 }

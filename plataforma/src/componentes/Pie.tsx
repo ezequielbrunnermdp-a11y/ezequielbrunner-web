@@ -1,36 +1,46 @@
-// Pie: el nombre casi a lo ancho, hecho de partículas que se desarman y forman el monograma.
-// Sin botones de contratación ni de presupuestos.
+// Pie oscuro, igual en todo el sitio.
 import Link from 'next/link';
 import type { Perfil } from '@/lib/tipos';
-import { Flecha } from './Iconos';
-import LienzoPie from './LienzoPie';
+import { FlechaAfuera } from './Iconos';
 
 export default function Pie({ perfil }: { perfil: Perfil }) {
-  const enl = perfil.enlaces;
+  const anio = new Date().getFullYear();
   return (
-    <footer className="pie">
-      <div className="ancho">
-        <LienzoPie />
-        <p className="sr">{perfil.nombre}</p>
-        <div className="pie-filas">
-          <nav aria-label="Pie">
-            <a href={enl.linkedin} target="_blank" rel="noopener noreferrer" data-magnetico="">
-              LinkedIn <Flecha />
-            </a>
-            {enl.instagram ? (
-              <a href={enl.instagram} target="_blank" rel="noopener noreferrer" data-magnetico="">
-                Instagram <Flecha />
-              </a>
-            ) : null}
-            <a href={`mailto:${enl.email}`} data-magnetico="">
-              {enl.email}
-            </a>
-            <Link href="/publicaciones">Publicaciones</Link>
-            <Link href="/privacidad">Política de privacidad</Link>
-          </nav>
-          <p>
-            © {new Date().getFullYear()} {perfil.nombre} · {perfil.ubicacion}
-          </p>
+    <footer className="pie" data-tema="oscuro">
+      <div className="contenedor">
+        <p className="pie__nombre" aria-hidden="true">
+          {perfil.nombre}
+        </p>
+        <p className="pie__frase">{perfil.frase}</p>
+        <div className="pie__columnas">
+          <div className="pie__col">
+            <h2>Secciones</h2>
+            <ul role="list">
+              <li><Link href="/">Inicio</Link></li>
+              <li><Link href="/sobre-mi">Sobre mí</Link></li>
+              <li><Link href="/novedades-ia">Novedades IA</Link></li>
+            </ul>
+          </div>
+          <div className="pie__col">
+            <h2>Contacto</h2>
+            <ul role="list">
+              <li><a href={`mailto:${perfil.enlaces.email}`}>Correo</a></li>
+              <li><a href={perfil.enlaces.linkedin} target="_blank" rel="noopener noreferrer me" className="enlace" style={{ fontWeight: 400 }}>LinkedIn <FlechaAfuera /></a></li>
+              <li><a href={perfil.enlaces.aboutme} target="_blank" rel="noopener noreferrer me" className="enlace" style={{ fontWeight: 400 }}>about.me <FlechaAfuera /></a></li>
+              {perfil.enlaces.instagram ? (
+                <li><a href={perfil.enlaces.instagram} target="_blank" rel="noopener noreferrer me" className="enlace" style={{ fontWeight: 400 }}>Instagram <FlechaAfuera /></a></li>
+              ) : null}
+            </ul>
+          </div>
+          <div className="pie__col pie__col--ancha">
+            <h2>Aclaración</h2>
+            <p className="pie__nota">{perfil.aclaracion} Las opiniones publicadas en este sitio son personales.</p>
+          </div>
+        </div>
+        <div className="pie__base">
+          <span>© {anio} {perfil.nombre}</span>
+          <span>{perfil.ubicacion} · {perfil.coordenadas}</span>
+          <Link href="/privacidad">Privacidad</Link>
         </div>
       </div>
     </footer>

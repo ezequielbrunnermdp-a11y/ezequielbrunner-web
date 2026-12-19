@@ -1,5 +1,5 @@
-// Modelo de contenido de la plataforma. El mismo para los archivos locales (content/*.json)
-// y para la base de datos (supabase/migrations).
+// Modelo de contenido de la plataforma. Es el mismo para los archivos locales (content/*.json)
+// y para la base de datos (supabase/migraciones).
 
 export type TipoPublicacion = 'doctrina' | 'investigacion' | 'ponencia' | 'opinion';
 
@@ -16,6 +16,7 @@ export interface Publicacion {
   url: string;
   /** cuando el enlace no es la publicación sino, por ejemplo, su reseña */
   enlace?: string | null;
+  /** PDF subido desde el panel (dirección pública del archivo) */
   pdf: string | null;
   codigo: string | null;
   etiquetas: string[];
@@ -31,7 +32,6 @@ export interface NotaPrensa {
   url: string;
   tema: string;
   tipo: string;
-  imagen?: string | null;
 }
 
 export interface Mencion {
@@ -51,7 +51,7 @@ export interface Hito {
   ambito: string;
   titulo: string;
   texto: string;
-  foto?: string;
+  foto?: string | null;
 }
 
 export interface Proyecto {
@@ -64,56 +64,49 @@ export interface Proyecto {
   detalle: string;
   funciones: string[];
   tecnologia: string[];
-  figura: string;
-  demo?: string;
 }
 
-export interface HitoIA {
-  anio: string;
-  titulo: string;
-  texto: string;
-}
-
-export interface Fuente {
-  id: string;
+export interface Categoria {
+  slug: string;
   nombre: string;
-  url: string;
-  seccion: 'actualidad' | 'ia';
-  temas: string[];
-  idioma: string;
-  activa: boolean;
+  descripcion: string;
+  orden: number;
 }
 
-export type EstadoNoticia = 'pendiente' | 'aprobada' | 'rechazada' | 'publicada';
+export type TipoArticulo = 'noticia' | 'opinion' | 'analisis';
+export type EstadoArticulo = 'borrador' | 'programado' | 'publicado';
 
-/** Una noticia externa: siempre resumida con palabras propias y con enlace a su fuente. */
-export interface Noticia {
-  id: string;
-  slug: string;
-  seccion: 'actualidad' | 'ia';
-  categoria: string;
-  temas: string[];
-  titulo: string;
-  resumen: string;
-  fuente: string;
-  fuenteUrl: string;
-  autorOriginal?: string | null;
-  publicadaEn: string; // ISO con hora, de la fuente
-  estado: EstadoNoticia;
-  publicarDesde?: string | null; // programación
-  resumenIA?: boolean;
-}
-
-/** Artículo propio (La mirada de Ezequiel) escrito en la plataforma. */
+/** Una pieza de Novedades IA: noticia comentada, análisis u opinión. */
 export interface Articulo {
+  id?: string;
   slug: string;
+  tipo: TipoArticulo;
+  /** Carta al director, Columna, Entrevista… (opcional) */
+  formato: string | null;
   titulo: string;
   bajada: string;
-  cuerpo: string; // markdown
+  /** Markdown. Vacío cuando la pieza se publicó en otro medio y se enlaza. */
+  cuerpo: string;
   categoria: string;
-  publicadoEn: string;
-  portada?: string | null;
-  estado: 'borrador' | 'programado' | 'publicado';
+  etiquetas: string[];
+  portada: string | null;
+  portadaAlt: string | null;
+  portadaCredito: string | null;
+  /** YouTube o Vimeo */
+  video: string | null;
+  /** Fuente original de la información (noticias) */
+  fuente: string | null;
+  fuenteUrl: string | null;
+  /** Medio donde se publicó originalmente (opinión publicada afuera) */
+  medio: string | null;
+  urlExterna: string | null;
+  /** El texto se redactó con asistencia de IA y lo revisó el autor */
+  asistidaIA: boolean;
+  destacado: boolean;
+  estado: EstadoArticulo;
+  /** ISO. Null cuando no se conoce la fecha original. */
+  publicadoEn: string | null;
+  actualizadoEn: string | null;
 }
 
 export interface Perfil {
@@ -130,5 +123,38 @@ export interface Perfil {
   datos: { k: string; v: string }[];
   aclaracion: string;
   enlaces: { email: string; linkedin: string; aboutme: string; instagram: string | null };
-  fotos: { retrato: string; retratoRecorte: string };
+  fotos: { retrato: string; retratoChico: string };
+}
+
+export interface Fuente {
+  id: string;
+  nombre: string;
+  url: string;
+  seccion: string;
+  temas: string[];
+  idioma: string;
+  activa: boolean;
+}
+
+/** Nota detectada en una fuente para que el autor decida si la comenta. Nunca se publica sola. */
+export interface Sugerencia {
+  id: string;
+  fuente: string;
+  titulo: string;
+  url: string;
+  extracto: string | null;
+  publicadaEn: string | null;
+  estado: 'nueva' | 'usada' | 'descartada';
+}
+
+/** Todo lo que necesitan las vistas públicas, ya leído. */
+export interface Biblioteca {
+  perfil: Perfil;
+  articulos: Articulo[];
+  categorias: Categoria[];
+  publicaciones: Publicacion[];
+  menciones: Mencion[];
+  prensa: NotaPrensa[];
+  trayectoria: Hito[];
+  proyectos: Proyecto[];
 }

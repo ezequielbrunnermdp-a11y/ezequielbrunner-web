@@ -1,17 +1,21 @@
-import Link from 'next/link';
+// Direcciones que no existen fuera de las secciones (la página lleva su propia cabecera y pie).
+import Cabecera from '@/componentes/Cabecera';
+import Pie from '@/componentes/Pie';
+import { obtenerPerfil } from '@/lib/contenido';
+import VistaNoEncontrada from '@/vistas/VistaNoEncontrada';
+import '@/estilos/editorial.css';
 
-// 404 fuera de la parte pública (por ejemplo, en el panel).
-export default function NoEncontradaRaiz() {
+export const metadata = { title: 'Página no encontrada', robots: { index: false } };
+
+export default async function NoEncontradaGlobal() {
+  const perfil = await obtenerPerfil();
   return (
-    <main className="no-encontrada ancho">
-      <p className="rotulo">Error 404</p>
-      <h1>Sin página</h1>
-      <p style={{ color: 'var(--plata)' }}>La dirección no existe.</p>
-      <p>
-        <Link className="boton lleno" href="/">
-          Ir al inicio
-        </Link>
-      </p>
-    </main>
+    <>
+      <Cabecera nombre={perfil.nombre} />
+      <main id="contenido">
+        <VistaNoEncontrada />
+      </main>
+      <Pie perfil={perfil} />
+    </>
   );
 }

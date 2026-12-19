@@ -4,11 +4,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Ezequiel Brunner',
     short_name: 'Brunner',
-    description: 'Gestión empresarial, derecho e inteligencia artificial, desde Mar del Plata.',
+    description: 'Inteligencia artificial, gestión y pensamiento jurídico.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#050505',
-    theme_color: '#050505',
+    background_color: '#0b0b0c',
+    theme_color: '#0b0b0c',
     lang: 'es-AR',
     icons: [
       { src: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
