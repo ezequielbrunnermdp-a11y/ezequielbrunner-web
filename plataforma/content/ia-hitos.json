@@ -1,0 +1,14 @@
+[
+  { "anio": "1950", "titulo": "La pregunta de Turing", "texto": "Alan Turing publica «Computing Machinery and Intelligence» y propone el juego de la imitación para pensar si una máquina puede pensar." },
+  { "anio": "1956", "titulo": "El campo recibe su nombre", "texto": "El proyecto de verano de Dartmouth, impulsado por John McCarthy, reúne a los pioneros bajo el nombre de «inteligencia artificial»." },
+  { "anio": "1966", "titulo": "ELIZA conversa", "texto": "Joseph Weizenbaum, en el MIT, presenta ELIZA, un programa que simula una conversación con reglas de texto." },
+  { "anio": "1997", "titulo": "Deep Blue gana en ajedrez", "texto": "La computadora de IBM vence a Garri Kaspárov en un match a seis partidas." },
+  { "anio": "2012", "titulo": "El aprendizaje profundo despega", "texto": "La red AlexNet gana la competencia ImageNet con amplia ventaja y abre la era de las redes neuronales profundas." },
+  { "anio": "2016", "titulo": "AlphaGo vence a Lee Sedol", "texto": "El sistema de DeepMind gana cuatro de cinco partidas de go a uno de los mejores jugadores del mundo." },
+  { "anio": "2017", "titulo": "Nace el Transformer", "texto": "El trabajo «Attention Is All You Need» presenta la arquitectura en la que se basan los grandes modelos de lenguaje." },
+  { "anio": "2020", "titulo": "GPT-3 y AlphaFold 2", "texto": "OpenAI presenta GPT-3. En la competencia CASP14, AlphaFold 2 predice estructuras de proteínas con una precisión sin precedentes." },
+  { "anio": "2022", "titulo": "ChatGPT llega al público", "texto": "OpenAI lanza ChatGPT el 30 de noviembre y la IA conversacional se vuelve masiva." },
+  { "anio": "2023", "titulo": "GPT-4, Claude y Gemini", "texto": "En marzo, OpenAI presenta GPT-4 y Anthropic lanza Claude. En diciembre, Google presenta Gemini." },
+  { "anio": "2024", "titulo": "La IA entra en la ley y en el Nobel", "texto": "Entra en vigor el Reglamento europeo de inteligencia artificial. Los premios Nobel de Física y de Química reconocen trabajos sobre redes neuronales y predicción de proteínas." },
+  { "anio": "2025", "titulo": "Modelos que razonan", "texto": "Los modelos con razonamiento paso a paso se vuelven protagonistas, desde DeepSeek-R1 en enero hasta GPT-5 en agosto." }
+]

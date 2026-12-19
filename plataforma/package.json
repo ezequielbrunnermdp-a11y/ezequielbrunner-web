@@ -1,0 +1,50 @@
+{
+  "name": "ezequielbrunner-plataforma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma de marca personal de Ezequiel Brunner: experiencia WebGL, Actualidad, Inteligencia artificial, publicaciones, panel privado y noticias automáticas.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "prototipo": "node prototipo/build.mjs",
+    "contenido:seed": "node scripts/generar-seed.mjs",
+    "noticias:prueba": "node --experimental-strip-types scripts/probar-fuentes.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@fontsource-variable/geist-mono": "5.2.8",
+    "@fontsource-variable/instrument-sans": "5.2.8",
+    "@fontsource/instrument-serif": "5.2.8",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "fast-xml-parser": "5.3.4",
+    "gsap": "3.15.1",
+    "lenis": "1.3.29",
+    "marked": "18.4.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.19.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.187.0",
+    "esbuild": "0.27.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

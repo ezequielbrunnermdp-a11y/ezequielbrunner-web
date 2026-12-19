@@ -1,0 +1,100 @@
+[
+  {
+    "id": "inicios",
+    "cuando": "Inicios",
+    "orden": 1,
+    "ambito": "Gastronomía",
+    "titulo": "Encargado de barra en shows musicales",
+    "texto": "El comienzo del recorrido: organización del servicio y coordinación operativa en espectáculos en vivo."
+  },
+  {
+    "id": "cerveceria",
+    "cuando": "Cinco años",
+    "orden": 2,
+    "ambito": "Empresa",
+    "titulo": "Desarrollo comercial en el sector cervecero",
+    "texto": "Encargado, jefe de ventas y coordinador de proyectos en una cervecería de Mar del Plata. Primera exportación de la empresa y venta de franquicias en Comodoro Rivadavia, San Juan y Malargüe."
+  },
+  {
+    "id": "puerto-2023",
+    "cuando": "2023",
+    "orden": 3,
+    "ambito": "Gastronomía",
+    "titulo": "Puerto de Palos: del salón a la gerencia",
+    "texto": "Ingreso como supervisor gastronómico en el Casino Central en marzo de 2023 y crecimiento hacia la gerencia. Barras para eventos multitudinarios con equipos de hasta 135 personas.",
+    "foto": "equipo"
+  },
+  {
+    "id": "puerto-2024",
+    "cuando": "2024",
+    "orden": 4,
+    "ambito": "Gastronomía",
+    "titulo": "Más sucursales y una planta de producción",
+    "texto": "Se suman a la gestión la sucursal del Centro Comercial del Puerto y la planta de panificados.",
+    "foto": "operacion"
+  },
+  {
+    "id": "formacion-2024",
+    "cuando": "2024",
+    "orden": 5,
+    "ambito": "Formación",
+    "titulo": "Gerenciamiento, recursos humanos y asesoramiento gastronómico",
+    "texto": "Cursos completados en Academia Gastro Argentina: Gerenciamiento Gastronómico (mayo), Recursos Humanos de la Gastronomía (mayo) y Asesor Gastronómico (junio)."
+  },
+  {
+    "id": "ponencia",
+    "cuando": "2024",
+    "orden": 6,
+    "ambito": "Derecho",
+    "titulo": "Ponencia sobre inteligencia artificial y derecho",
+    "texto": "«Inteligencia Artificial y Derecho: Innovación y Retos Éticos en la Legislación Tecnológica», en el II Congreso Estudiantil de Práctica Profesional y Actualidad Jurídica de la Universidad Kennedy. Publicada en el Anuario 2024 y distinguida; la distinción se reseñó en prensa en julio de 2025."
+  },
+  {
+    "id": "opinion-2025",
+    "cuando": "2025",
+    "orden": 7,
+    "ambito": "Derecho",
+    "titulo": "Columnas en Chile y España",
+    "texto": "Entre agosto y octubre, cartas sobre transparencia algorítmica, justicia e inteligencia artificial en Diario Constitucional (Chile) y El Periódico (España)."
+  },
+  {
+    "id": "saij-2025",
+    "cuando": "Diciembre de 2025",
+    "orden": 8,
+    "ambito": "Derecho",
+    "titulo": "Primera doctrina en SAIJ",
+    "texto": "«Transparencia algorítmica como garantía constitucional: hacia un modelo argentino de control real y responsabilidad pública»."
+  },
+  {
+    "id": "saij-2026",
+    "cuando": "2026",
+    "orden": 9,
+    "ambito": "Derecho",
+    "titulo": "Doctrina en derecho laboral y responsabilidad algorítmica",
+    "texto": "Nuevos trabajos en SAIJ sobre el procedimiento disciplinario laboral, el régimen de licencias y la responsabilidad por decisiones automatizadas, y un trabajo en inglés en SSRN."
+  },
+  {
+    "id": "dossier",
+    "cuando": "Abril de 2026",
+    "orden": 10,
+    "ambito": "Derecho",
+    "titulo": "Citado por la Biblioteca del Congreso de la Nación",
+    "texto": "El Dossier Legislativo n.º 335, sobre enfermedades y accidentes inculpables, incluye su artículo publicado en SAIJ en la sección Doctrina."
+  },
+  {
+    "id": "condor",
+    "cuando": "2026",
+    "orden": 11,
+    "ambito": "Gastronomía",
+    "titulo": "Gerencia general operativa en El Cóndor Coffee Shop",
+    "texto": "Coordinación de sucursales y fábrica, organización de equipos y procesos, y seguimiento de costos, stock, pedidos y calidad de servicio."
+  },
+  {
+    "id": "abogacia",
+    "cuando": "En curso",
+    "orden": 12,
+    "ambito": "Formación",
+    "titulo": "Abogacía en la Universidad Kennedy",
+    "texto": "Con interés en derecho laboral, derecho empresarial y responsabilidad civil. Formación previa en análisis de sistemas."
+  }
+]
