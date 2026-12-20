@@ -21,3 +21,8 @@
 [build.environment]
   NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
+
+# Adaptador de Next.js para Netlify (rutas del servidor, panel, imágenes para compartir, ISR).
+# Se declara acá para no depender de la detección automática, que en este proyecto no lo activó.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

@@ -34,6 +34,7 @@
     "@fontsource-variable/geist-mono": "5.3.1",
     "@fontsource-variable/newsreader": "5.3.1",
     "@netlify/functions": "7.1.1",
+    "@netlify/plugin-nextjs": "5.16.13",
     "@playwright/test": "1.63.0",
     "@types/node": "22.19.1",
     "@types/react": "19.2.7",

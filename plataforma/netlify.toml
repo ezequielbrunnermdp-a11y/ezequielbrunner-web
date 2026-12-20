@@ -19,3 +19,8 @@
 [functions]
   # sugerencias.mts: busca novedades en las fuentes dos veces por día (12:15 y 21:15 UTC)
   directory = "netlify/functions"
+
+# Adaptador de Next.js para Netlify (rutas del servidor, panel, imágenes para compartir, ISR).
+# Se declara acá para no depender de la detección automática, que en este proyecto no lo activó.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
