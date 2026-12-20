@@ -1,0 +1,429 @@
+/* ==========================================================================
+   Inicio: la galería (portada) y la hoja de papel que sube sobre ella
+   ========================================================================== */
+
+.portada {
+  --p: 0;
+  --cubierta: 0;
+  --bx: 50%;
+  --recorrido: 100svh;
+  position: relative;
+  height: calc(200svh + var(--recorrido));
+  background: var(--carbon);
+  color: #ecebe6;
+}
+
+.portada__escena {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--carbon);
+  isolation: isolate;
+}
+
+/* la galería se aleja apenas cuando el papel la cubre */
+.portada__lienzo,
+.portada__poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(calc(1 - var(--cubierta) * 0.05)) translateY(calc(var(--cubierta) * -3%));
+  transform-origin: 50% 40%;
+}
+
+.portada__lienzo {
+  opacity: 0;
+  transition: opacity 1.4s var(--curva-suave);
+}
+
+.portada[data-modo='webgl'] .portada__lienzo {
+  opacity: 1;
+}
+
+.portada__poster img {
+  object-fit: cover;
+  animation: aparecer 1.2s var(--curva-suave) both;
+}
+
+.portada__velo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(11, 11, 12, 0.55) 0%, rgba(11, 11, 12, 0) 18%),
+    radial-gradient(120% 70% at 0% 100%, rgba(11, 11, 12, 0.6) 0%, rgba(11, 11, 12, 0) 60%);
+}
+
+.portada__escena::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc(var(--cubierta) * 0.55);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ---------------------------------------------------------------- nombre */
+.portada__texto {
+  --salida: clamp(0, calc((var(--p) - 0.12) / 0.2), 1);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(clamp(84px, 13vh, 150px) + var(--tabbar));
+  z-index: 2;
+  opacity: calc(1 - var(--salida));
+  transform: translate3d(0, calc(var(--salida) * -36px), 0);
+  pointer-events: none;
+}
+
+.portada__nombre {
+  font-size: clamp(3.35rem, 10.6vw, 11.75rem);
+  line-height: 0.86;
+  letter-spacing: -0.048em;
+  font-weight: 500;
+  margin-left: -0.04em;
+}
+
+.portada__linea {
+  display: block;
+  overflow: hidden;
+  padding: 0.02em 0.06em 0.05em 0.04em;
+  margin: -0.02em -0.06em -0.05em -0.04em;
+}
+
+/* titanio: un brillo suave que sigue al puntero, siempre con contraste alto */
+.portada__metal {
+  display: inline-block;
+  color: #ecebe6;
+  background-image: linear-gradient(
+    102deg,
+    #a3a3aa 0%,
+    #d9d8d3 calc(var(--bx) - 22%),
+    #fbfaf6 var(--bx),
+    #d4d3ce calc(var(--bx) + 20%),
+    #9c9ca3 100%
+  );
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.js .portada__metal {
+  animation: subir 1.35s var(--curva) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 0.12s);
+}
+
+.portada__frase {
+  margin-top: clamp(18px, 2.2vw, 30px);
+  max-width: 40ch;
+  text-wrap: balance;
+  font-size: clamp(1.02rem, 1.25vw, 1.3rem);
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  color: #b9b9bf;
+}
+
+.js .portada__frase {
+  animation: aparecer-subiendo 1.2s var(--curva) 1.05s both;
+}
+
+/* ---------------------------------------------------------------- los tres ejes */
+.portada .portada__ejes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  list-style: none;
+  margin: 0;
+  padding-inline: var(--margen);
+  pointer-events: none;
+  display: grid;
+  gap: clamp(18px, 2.6vh, 30px);
+}
+
+.portada__ejes li {
+  --e: clamp(0, calc((var(--p) - 0.34 - var(--k) * 0.07) / 0.14), 1);
+  --s: clamp(0, calc((var(--p) - 0.76) / 0.12), 1);
+  display: grid;
+  grid-template-columns: 3.2em minmax(0, 1fr);
+  column-gap: 8px;
+  max-width: 560px;
+  padding-top: clamp(14px, 2vh, 22px);
+  border-top: 1px solid rgba(236, 235, 230, calc(0.16 * var(--e)));
+  opacity: calc(var(--e) * (1 - var(--s)));
+  transform: translate3d(0, calc((1 - var(--e)) * 22px - var(--s) * 14px), 0);
+}
+
+.portada__eje-numero {
+  grid-row: span 2;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--niebla);
+  padding-top: 0.55em;
+}
+
+.portada__eje-titulo {
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #ecebe6;
+}
+
+.portada__eje-detalle {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #9d9da4;
+  letter-spacing: -0.005em;
+}
+
+/* ---------------------------------------------------------------- base: lugar e indicador */
+.portada__base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(clamp(26px, 4vh, 40px) + var(--tabbar));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7d7d84;
+  opacity: calc(1 - clamp(0, calc(var(--p) * 6), 1));
+  pointer-events: none;
+}
+
+.js .portada__base {
+  animation: aparecer 1.4s var(--curva-suave) 1.5s both;
+}
+
+.portada__indicador {
+  position: relative;
+  width: 1px;
+  height: 38px;
+  overflow: hidden;
+  background: rgba(236, 235, 230, 0.14);
+}
+
+.portada__indicador::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 40%;
+  background: linear-gradient(180deg, transparent, #ecebe6);
+  animation: recorrer 2.6s var(--curva-suave) infinite;
+}
+
+@keyframes subir {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes aparecer-subiendo {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+@keyframes recorrer {
+  0% {
+    transform: translateY(-110%);
+  }
+  70%,
+  100% {
+    transform: translateY(260%);
+  }
+}
+
+@media (min-width: 861px) {
+  .portada__ejes {
+    width: 100%;
+  }
+
+  /* en horizontal el nombre ocupa la izquierda y la pieza, la derecha */
+  .portada__texto {
+    bottom: clamp(96px, 15vh, 170px);
+  }
+}
+
+@media (max-width: 860px) {
+  .portada {
+    --recorrido: 85svh;
+  }
+
+  .portada .portada__ejes {
+    top: auto;
+    bottom: calc(clamp(84px, 12vh, 130px) + var(--tabbar));
+    transform: none;
+    gap: 14px;
+  }
+
+  .portada__ejes li {
+    padding-top: 12px;
+  }
+
+  .portada__eje-detalle {
+    font-size: 13.5px;
+  }
+
+  .portada__base {
+    font-size: 10px;
+  }
+}
+
+/* movimiento reducido: una sola pantalla, sin recorrido */
+@media (prefers-reduced-motion: reduce) {
+  .portada {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .portada .portada__ejes,
+  .portada__indicador {
+    display: none;
+  }
+
+  .inicio__papel {
+    margin-top: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   La hoja de papel
+   ========================================================================== */
+
+.inicio__papel {
+  position: relative;
+  z-index: 4;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  background: var(--fondo);
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 -50px 90px rgba(0, 0, 0, 0.45);
+}
+
+.inicio__bloque {
+  padding-block: clamp(64px, 9vw, 136px) 0;
+}
+
+.inicio__bloque:last-child {
+  padding-bottom: clamp(80px, 10vw, 150px);
+}
+
+/* ---------------------------------------------------------------- lo último */
+.inicio__ultimo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  row-gap: 40px;
+}
+
+.inicio__ultimo > .nota--principal {
+  grid-column: 1 / span 8;
+}
+
+.inicio__secundarias {
+  grid-column: 9 / span 4;
+  display: grid;
+  align-content: start;
+}
+
+.inicio__secundarias > * + * {
+  border-top: 1px solid var(--linea);
+  margin-top: 22px;
+  padding-top: 22px;
+}
+
+@media (max-width: 960px) {
+  .inicio__ultimo > .nota--principal,
+  .inicio__secundarias {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------------------------------------------------------------- sobre mí (resumen) */
+.inicio__sobre {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  row-gap: 28px;
+  align-items: end;
+}
+
+.inicio__retrato {
+  grid-column: 1 / span 4;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--marfil-3);
+}
+
+.inicio__retrato img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.04);
+}
+
+.inicio__sobre-texto {
+  grid-column: 6 / span 7;
+}
+
+.inicio__sobre-texto .titular {
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  line-height: 1.16;
+  letter-spacing: -0.016em;
+}
+
+.inicio__sobre-texto p.bajada {
+  margin-top: 22px;
+  max-width: 54ch;
+}
+
+.inicio__sobre-texto .enlace {
+  margin-top: 28px;
+}
+
+.inicio__medios {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--linea);
+}
+
+.inicio__medios p:last-child {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--frente-2);
+}
+
+@media (max-width: 860px) {
+  .inicio__retrato {
+    grid-column: 1 / span 8;
+  }
+
+  .inicio__sobre-texto {
+    grid-column: 1 / -1;
+  }
+}

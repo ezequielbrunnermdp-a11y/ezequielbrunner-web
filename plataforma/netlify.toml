@@ -1,0 +1,26 @@
+# Netlify · ezequielbrunner.com — sitio nuevo (Next.js)
+#
+# El netlify.toml de la raíz del repositorio indica «base = plataforma», así que Netlify construye
+# el sitio desde esta carpeta. Los dos archivos tienen la misma configuración: da igual cuál lea.
+# Detalles, variables y cómo volver atrás: plataforma/docs/NETLIFY.md.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+  # Publica solo cuando cambia algo dentro de plataforma/. Lo que guarda Pulso Informativo
+  # (pulso-news/, public/pulso-informativo/ y .github/) queda afuera y no consume créditos.
+  # Una publicación pedida a mano, o sin historial previo, siempre se hace.
+  ignore = "[ -n \"$CACHED_COMMIT_REF\" ] && [ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- ."
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[functions]
+  # sugerencias.mts: busca novedades en las fuentes dos veces por día (12:15 y 21:15 UTC)
+  directory = "netlify/functions"
+
+# Adaptador de Next.js para Netlify (rutas del servidor, panel, imágenes para compartir, ISR).
+# Se declara acá para no depender de la detección automática, que en este proyecto no lo activó.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

@@ -1,0 +1,20 @@
+# dependencias y compilados
+node_modules/
+.next/
+out/
+prototipo/dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# variables de entorno (las claves nunca se suben)
+.env
+.env.*
+!.env.example
+
+# Netlify y pruebas
+.netlify/
+test-results/
+playwright-report/
+
+# vista previa estática (npm run vista-previa)
+dist-vista-previa/

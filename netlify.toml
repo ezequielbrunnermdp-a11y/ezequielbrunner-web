@@ -1,11 +1,28 @@
 # Netlify · ezequielbrunner.com
 #
-# Pulso Informativo guarda en este repositorio sus noticias, sus placas para Instagram y su
-# automatización. Esos cambios no modifican la web, así que no disparan una publicación del sitio:
-# cada publicación consume créditos de Netlify.
+# El sitio es la plataforma en Next.js de la carpeta plataforma/: Inicio, Sobre mí, Novedades IA y
+# el panel /admin. Netlify la construye desde ahí. plataforma/netlify.toml repite esta misma
+# configuración, así da igual cuál de los dos archivos lea Netlify.
 #
-# Se publica cuando cambia algo fuera de pulso-news/, public/pulso-informativo/ y .github/.
-# Una publicación pedida a mano (sin cambios nuevos) o sin historial previo siempre se hace.
-# El comando devuelve 0 para omitir la publicación y otro valor para hacerla.
+# Los archivos de la raíz (index.html, assets/, _redirects…) son el sitio anterior: quedan como
+# respaldo y ya no se publican. Pulso Informativo guarda en este repositorio sus noticias, sus
+# placas para Instagram y su automatización (pulso-news/, public/pulso-informativo/, .github/).
+# Como todo eso queda fuera de plataforma/, no dispara publicaciones ni consume créditos de Netlify.
+#
+# Para volver al sitio anterior: restaurar la versión previa de este archivo (sin «base»).
 [build]
-  ignore = "[ -n \"$CACHED_COMMIT_REF\" ] && [ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)pulso-news' ':(exclude)public/pulso-informativo' ':(exclude).github'"
+  base = "plataforma"
+  command = "npm run build"
+  publish = ".next"
+  # Publica solo cuando cambia algo dentro de plataforma/ (el comando corre desde «base»).
+  # Una publicación pedida a mano, o sin historial previo, siempre se hace.
+  ignore = "[ -n \"$CACHED_COMMIT_REF\" ] && [ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- ."
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Adaptador de Next.js para Netlify (rutas del servidor, panel, imágenes para compartir, ISR).
+# Se declara acá para no depender de la detección automática, que en este proyecto no lo activó.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

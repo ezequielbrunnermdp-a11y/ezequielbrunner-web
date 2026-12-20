@@ -1,0 +1,46 @@
+{
+  "name": "ezequielbrunner-plataforma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio personal de Ezequiel Brunner: portada WebGL, Sobre mí, Novedades IA y panel privado de edición.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "imagenes": "node scripts/generar-imagenes.mjs",
+    "semilla": "node scripts/generar-semilla.mjs",
+    "vista-previa": "node scripts/vista-previa/construir.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "fast-xml-parser": "5.3.4",
+    "marked": "18.4.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@netlify/functions": "7.1.1",
+    "@netlify/plugin-nextjs": "5.16.13",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.19.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.27.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
