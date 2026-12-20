@@ -29,7 +29,7 @@
     "titulo": "Algorithmic Transparency as a Due Process Requirement in Automated Decision-Making",
     "medio": "SSRN",
     "pais": "Internacional",
-    "fecha": "2026",
+    "fecha": "2026-01-23",
     "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5997154",
     "nota": "Working paper en inglés.",
     "idioma": "en",
@@ -43,7 +43,7 @@
     "pais": "Argentina",
     "fecha": "2026",
     "url": "https://elretratodehoy.com.ar/2026/07/03/ezequien-brunner-el-certificado-medico-en-papel-ya-no-alcanza-para-justificar-una-falta-laboral/",
-    "nota": null,
+    "nota": "Publicada en SAIJ. El enlace lleva a la reseña de El Retrato de Hoy del 3 de julio de 2026.",
     "idioma": "es",
     "ambito": "derecho"
   },
@@ -89,7 +89,7 @@
     "titulo": "Resolución 9/2025 (PBA): transparencia, explicabilidad y control algorítmico en la Administración Pública",
     "medio": "SAIJ",
     "pais": "Argentina",
-    "fecha": null,
+    "fecha": "2026",
     "url": "https://www.saij.gob.ar/DACF260022",
     "nota": null,
     "idioma": "es",
@@ -192,18 +192,6 @@
     "ambito": "derecho"
   },
   {
-    "id": "el-retrato-de-hoy-brunner-el-certificado-medico-en",
-    "tipo": "prensa",
-    "titulo": "Brunner: ¿El certificado médico en papel ya no alcanza para justificar una falta laboral?",
-    "medio": "El Retrato de Hoy",
-    "pais": "Argentina",
-    "fecha": "2026-07-03",
-    "url": "https://elretratodehoy.com.ar/2026/07/03/ezequien-brunner-el-certificado-medico-en-papel-ya-no-alcanza-para-justificar-una-falta-laboral/",
-    "nota": null,
-    "idioma": "es",
-    "ambito": "derecho"
-  },
-  {
     "id": "mar-del-plata-web-orgullo-marplatense-un-estudiante-local",
     "tipo": "prensa",
     "titulo": "Orgullo marplatense: un estudiante local publicó doctrina jurídica en el SAIJ y advierte sobre la inteligencia artificial",
@@ -269,7 +257,7 @@
     "titulo": "Distinguen a estudiante marplatense por anticipar debate legal sobre la IA",
     "medio": "La Capital",
     "pais": "Argentina",
-    "fecha": null,
+    "fecha": "2025-07",
     "url": "https://www.lacapitalmdp.com/distinguen-a-estudiante-marplatense-por-anticipar-debate-legal-sobre-la-ia/",
     "nota": null,
     "idioma": "es",
@@ -358,5 +346,53 @@
     "nota": "Incluye en su sección de doctrina «La salud como prioridad, el control médico como deber…», publicado en SAIJ (pág. 32).",
     "idioma": "es",
     "ambito": "derecho"
+  },
+  {
+    "id": "diario-constitucional-el-derecho-a-defenderse-de-un-algoritmo",
+    "tipo": "opinion",
+    "titulo": "El derecho a defenderse de un algoritmo: hacia una garantía de impugnación efectiva",
+    "medio": "Diario Constitucional",
+    "pais": "Chile",
+    "fecha": null,
+    "url": "https://www.diarioconstitucional.cl/cartas-al-director/el-derecho-a-defenderse-de-un-algoritmo-hacia-una-garantia-de-impugnacion-efectiva",
+    "nota": null,
+    "idioma": "es",
+    "ambito": "derecho"
+  },
+  {
+    "id": "diario-constitucional-albania-ministra-inteligencia-artificial",
+    "tipo": "opinion",
+    "titulo": "Albania nombra a su primera “ministra” creada por inteligencia artificial: ¿innovación o riesgo democrático?",
+    "medio": "Diario Constitucional",
+    "pais": "Chile",
+    "fecha": null,
+    "url": "https://www.diarioconstitucional.cl/cartas-al-director/albania-nombra-a-su-primera-ministra-creada-por-inteligencia-artificial-innovacion-o-riesgo-democratico/",
+    "nota": null,
+    "idioma": "es",
+    "ambito": "derecho"
+  },
+  {
+    "id": "legal-studies-in-digital-age-mohebbi-amiri-elecciones",
+    "tipo": "cita",
+    "titulo": "Applications of Artificial Intelligence During the Election Conduct Phase with an Emphasis on Iran’s Electoral System",
+    "medio": "Legal Studies in Digital Age",
+    "pais": "Irán",
+    "fecha": null,
+    "url": "https://www.jlsda.com/index.php/lsda/article/view/484",
+    "nota": "Davoud Mohebbi y Ali Amiri (Universidad de Qom) citan «Algorithmic Transparency as a Due Process Requirement in Automated Decision-Making».",
+    "idioma": "en",
+    "ambito": "derecho"
+  },
+  {
+    "id": "la-capital-puerto-de-palos-mejor-medialuna-de-manteca",
+    "tipo": "prensa",
+    "titulo": "Puerto de Palos fue premiado por la mejor medialuna de manteca y consolida su perfil gastronómico en Mar del Plata",
+    "medio": "La Capital",
+    "pais": "Argentina",
+    "fecha": null,
+    "url": "https://www.lacapitalmdp.com/puerto-de-palos-fue-premiado-por-la-mejor-medialuna-de-manteca-y-consolida-su-perfil-gastronomico-en-mar-del-plata/",
+    "nota": "Lo cita como gerente operativo de Puerto de Palos.",
+    "idioma": "es",
+    "ambito": "gastronomia"
   }
 ]
