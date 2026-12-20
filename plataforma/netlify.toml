@@ -1,8 +1,8 @@
 # Netlify · ezequielbrunner.com — sitio nuevo (Next.js)
 #
-# Este archivo se usa solo cuando en Netlify el «Base directory» del sitio es «plataforma».
-# Mientras el sitio publicado siga siendo el de la raíz del repositorio, no tiene ningún efecto.
-# Los pasos para activarlo están en plataforma/docs/NETLIFY.md.
+# El netlify.toml de la raíz del repositorio indica «base = plataforma», así que Netlify construye
+# el sitio desde esta carpeta. Los dos archivos tienen la misma configuración: da igual cuál lea.
+# Detalles, variables y cómo volver atrás: plataforma/docs/NETLIFY.md.
 
 [build]
   command = "npm run build"

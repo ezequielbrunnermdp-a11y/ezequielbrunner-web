@@ -4,9 +4,9 @@ Sitio personal de Ezequiel Brunner: **Inicio**, **Sobre mí** y **Novedades IA**
 en `/admin` para publicar sin tocar código. Next.js 16 + TypeScript, Supabase para datos y acceso,
 Netlify para publicar.
 
-> Estado: **en preparación, sin publicar.** ezequielbrunner.com sigue mostrando el sitio anterior
-> (la raíz del repositorio). Nada de esta carpeta llega al dominio hasta que se apruebe y se cambie
-> la configuración de Netlify (`docs/NETLIFY.md`).
+> Estado: ezequielbrunner.com se construye desde esta carpeta (lo indica el `netlify.toml` de la
+> raíz; detalles en `docs/NETLIFY.md`). Hasta que se conecte Supabase (`docs/SUPABASE.md`), el
+> sitio muestra el contenido verificado de `content/` y el panel `/admin` avisa que falta la base.
 
 ## Guías
 
@@ -54,10 +54,10 @@ las claves de Supabase.
 | Qué | Qué falta | Guía |
 | --- | --- | --- |
 | Panel `/admin`, notas nuevas, fotos, PDF, biografía editable | Proyecto de Supabase + 3 variables | `docs/SUPABASE.md` |
-| Sugerencias automáticas dos veces por día | Lo anterior + sitio publicado en Netlify | `docs/NETLIFY.md` |
+| Sugerencias automáticas dos veces por día | Lo anterior (la función ya se publica con el sitio) | `docs/NETLIFY.md` |
 | Estadísticas de visitas en el panel | Supabase configurado | `docs/SUPABASE.md` |
 | «Borrador con IA» (opcional) | `ANTHROPIC_API_KEY` | `docs/NETLIFY.md` |
-| Publicar en ezequielbrunner.com | Créditos de Netlify + «Base directory» = `plataforma` | `docs/NETLIFY.md` |
+| Publicar cambios del código en ezequielbrunner.com | Nada: se publica solo al unir con `main`, si la cuenta de Netlify tiene créditos | `docs/NETLIFY.md` |
 
 ## Estructura
 
