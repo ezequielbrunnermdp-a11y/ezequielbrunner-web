@@ -1,8 +1,0 @@
-[
-  { "slug": "modelos-y-empresas", "nombre": "Modelos y empresas", "descripcion": "Lanzamientos, modelos y decisiones de las compañías que desarrollan inteligencia artificial.", "orden": 1 },
-  { "slug": "derecho-y-regulacion", "nombre": "Derecho y regulación", "descripcion": "Leyes, fallos, regulación y responsabilidad por el uso de sistemas automatizados.", "orden": 2 },
-  { "slug": "empresas-y-gestion", "nombre": "Empresas y gestión", "descripcion": "Cómo cambia la inteligencia artificial la operación, los equipos y las decisiones de las organizaciones.", "orden": 3 },
-  { "slug": "herramientas", "nombre": "Herramientas", "descripcion": "Aplicaciones de inteligencia artificial para el trabajo diario.", "orden": 4 },
-  { "slug": "investigacion", "nombre": "Investigación", "descripcion": "Estudios, publicaciones científicas y avances técnicos.", "orden": 5 },
-  { "slug": "sociedad", "nombre": "Sociedad", "descripcion": "Efectos de la inteligencia artificial en el trabajo, la seguridad y la vida cotidiana.", "orden": 6 }
-]

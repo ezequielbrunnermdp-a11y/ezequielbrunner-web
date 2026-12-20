@@ -1,30 +1,26 @@
 'use client';
-// Aparición suave de los bloques al entrar en pantalla. Sin JavaScript todo se ve igual
-// (las reglas solo aplican con la clase .js en <html>).
-import { usePathname } from 'next/navigation';
+// Aparición suave de los bloques marcados con data-revelar cuando entran en pantalla.
 import { useEffect } from 'react';
 
 export default function Revelar() {
-  const ruta = usePathname();
   useEffect(() => {
-    const elementos = Array.from(document.querySelectorAll<HTMLElement>('[data-revelar]:not(.visible)'));
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      elementos.forEach((el) => el.classList.add('visible'));
+    const bloques = Array.from(document.querySelectorAll<HTMLElement>('[data-revelar]:not(.visto)'));
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bloques.forEach((b) => b.classList.add('visto'));
       return;
     }
-    const io = new IntersectionObserver(
+    const observador = new IntersectionObserver(
       (entradas) => {
         for (const e of entradas) {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            io.unobserve(e.target);
-          }
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('visto');
+          observador.unobserve(e.target);
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.01 },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
     );
-    elementos.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [ruta]);
+    bloques.forEach((b) => observador.observe(b));
+    return () => observador.disconnect();
+  }, []);
   return null;
 }

@@ -1,21 +1,24 @@
-// Direcciones que no existen fuera de las secciones (la página lleva su propia cabecera y pie).
+import Link from 'next/link';
 import Cabecera from '@/componentes/Cabecera';
 import Pie from '@/componentes/Pie';
-import { obtenerPerfil } from '@/lib/contenido';
-import VistaNoEncontrada from '@/vistas/VistaNoEncontrada';
-import '@/estilos/editorial.css';
 
 export const metadata = { title: 'Página no encontrada', robots: { index: false } };
 
-export default async function NoEncontradaGlobal() {
-  const perfil = await obtenerPerfil();
+export default function NoEncontrada() {
   return (
     <>
-      <Cabecera nombre={perfil.nombre} />
-      <main id="contenido">
-        <VistaNoEncontrada />
+      <Cabecera />
+      <main id="contenido" className="no-encontrada oscuro">
+        <div className="contenedor">
+          <p className="etiqueta">Error 404</p>
+          <h1 className="titular-xl">Esta página no existe.</h1>
+          <p className="entrada">Puede que el enlace haya cambiado con el rediseño del sitio.</p>
+          <Link className="boton boton--claro" href="/">
+            Ir al inicio
+          </Link>
+        </div>
       </main>
-      <Pie perfil={perfil} />
+      <Pie />
     </>
   );
 }

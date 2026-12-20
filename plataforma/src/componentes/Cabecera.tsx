@@ -1,90 +1,77 @@
 'use client';
-// Barra superior (computadora) y pestañas inferiores (celular). Toma el color de la zona que
-// tiene debajo: clara sobre el papel, oscura sobre la galería.
+// Barra superior translúcida. En el celular, un menú a pantalla completa.
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { SECCIONES } from './navegacion';
 
-export const SECCIONES = [
-  { ruta: '/', nombre: 'Inicio' },
-  { ruta: '/sobre-mi', nombre: 'Sobre mí' },
-  { ruta: '/novedades-ia', nombre: 'Novedades IA' },
-] as const;
+export default function Cabecera() {
+  const ruta = usePathname();
+  const [abierto, setAbierto] = useState(false);
+  const boton = useRef<HTMLButtonElement>(null);
 
-function activa(ruta: string, actual: string) {
-  if (ruta === '/') return actual === '/';
-  return actual === ruta || actual.startsWith(`${ruta}/`);
-}
-
-type Tema = 'oscuro' | 'papel';
-
-function temaEn(x: number, y: number): { tema: Tema; galeria: boolean } | null {
-  const el = document.elementFromPoint(x, y);
-  if (!el) return null;
-  const zona = el.closest<HTMLElement>('[data-tema]');
-  return { tema: (zona?.dataset.tema as Tema) ?? 'papel', galeria: !!el.closest('.portada') };
-}
-
-export default function Cabecera({ nombre }: { nombre: string }) {
-  const actual = usePathname() || '/';
-  const cabecera = useRef<HTMLElement>(null);
-  const pestanas = useRef<HTMLElement>(null);
-  const [arriba, setArriba] = useState<{ tema: Tema; solida: boolean }>({ tema: 'papel', solida: false });
-  const [abajo, setAbajo] = useState<Tema>('papel');
+  useEffect(() => setAbierto(false), [ruta]);
 
   useEffect(() => {
-    let pendiente = 0;
-    const medir = () => {
-      pendiente = 0;
-      const alto = cabecera.current?.offsetHeight ?? 60;
-      const sup = temaEn(24, alto + 2);
-      if (sup) setArriba({ tema: sup.tema, solida: window.scrollY > 8 && !sup.galeria });
-      const barra = pestanas.current;
-      // (una barra fija no tiene offsetParent: se mira si se muestra)
-      if (barra && barra.getClientRects().length > 0) {
-        const inf = temaEn(24, window.innerHeight - barra.offsetHeight - 2);
-        if (inf) setAbajo(inf.tema);
-      }
+    document.documentElement.classList.toggle('menu-abierto', abierto);
+    if (!abierto) return;
+    const alTeclear = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setAbierto(false);
+      boton.current?.focus();
     };
-    const pedir = () => {
-      if (!pendiente) pendiente = requestAnimationFrame(medir);
-    };
-    medir();
-    const t = window.setTimeout(medir, 60);
-    window.addEventListener('scroll', pedir, { passive: true });
-    window.addEventListener('resize', pedir);
+    const alAgrandar = () => window.innerWidth > 900 && setAbierto(false);
+    window.addEventListener('keydown', alTeclear);
+    window.addEventListener('resize', alAgrandar);
     return () => {
-      window.removeEventListener('scroll', pedir);
-      window.removeEventListener('resize', pedir);
-      window.clearTimeout(t);
-      cancelAnimationFrame(pendiente);
+      window.removeEventListener('keydown', alTeclear);
+      window.removeEventListener('resize', alAgrandar);
     };
-  }, [actual]);
+  }, [abierto]);
+
+  const actual = (href: string) => (!href.includes('#') && (ruta === href || ruta.startsWith(`${href}/`)) ? 'page' : undefined);
 
   return (
     <>
-      <header ref={cabecera} className="cabecera" data-tema={arriba.tema} data-solida={arriba.solida ? '1' : '0'}>
-        <div className="contenedor cabecera__barra">
-          <Link href="/" className="marca" aria-label={`${nombre}, inicio`}>
-            <span className="marca__punto" aria-hidden="true" />
-            {nombre}
+      <header className="cabecera">
+        <div className="contenedor cabecera__interior">
+          <Link href="/" className="marca" aria-label="Ezequiel Brunner, inicio">
+            Ezequiel Brunner
           </Link>
-          <nav className="navegacion" aria-label="Secciones">
+          <nav className="nav" aria-label="Principal">
             {SECCIONES.map((s) => (
-              <Link key={s.ruta} href={s.ruta} aria-current={activa(s.ruta, actual) ? 'page' : undefined}>
-                {s.nombre}
+              <Link key={s.href} href={s.href} aria-current={actual(s.href)}>
+                {s.texto}
               </Link>
             ))}
           </nav>
+          <button
+            ref={boton}
+            type="button"
+            className="boton-menu"
+            aria-expanded={abierto}
+            aria-controls="menu"
+            onClick={() => setAbierto((a) => !a)}
+          >
+            <span className="boton-menu__lineas" aria-hidden="true" />
+            <span className="sr">{abierto ? 'Cerrar menú' : 'Abrir menú'}</span>
+          </button>
         </div>
       </header>
-      <nav ref={pestanas} className="pestanas" data-tema={abajo} aria-label="Secciones">
-        {SECCIONES.map((s) => (
-          <Link key={s.ruta} href={s.ruta} aria-current={activa(s.ruta, actual) ? 'page' : undefined}>
-            {s.nombre}
-          </Link>
-        ))}
-      </nav>
+      <div id="menu" className="menu" data-abierto={abierto} inert={!abierto}>
+        <nav aria-label="Menú">
+          <ul>
+            {SECCIONES.map((s, i) => (
+              <li key={s.href} style={{ '--i': i } as CSSProperties}>
+                <Link href={s.href} aria-current={actual(s.href)} onClick={() => setAbierto(false)}>
+                  {s.texto}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <p className="menu__pie">Mar del Plata, Argentina</p>
+      </div>
     </>
   );
 }
