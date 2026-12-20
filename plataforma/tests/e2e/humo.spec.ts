@@ -6,7 +6,9 @@ function vigilarErrores(page: Page) {
   const errores: string[] = [];
   page.on('pageerror', (e) => errores.push(e.message));
   page.on('console', (m) => {
-    if (m.type() === 'error') errores.push(m.text());
+    // En las versiones de prueba, Netlify agrega su barra de comentarios (un marco de
+    // app.netlify.com) y la política de seguridad del sitio la bloquea. En el dominio no existe.
+    if (m.type() === 'error' && !m.text().includes('app.netlify.com')) errores.push(m.text());
   });
   return errores;
 }
@@ -82,7 +84,8 @@ test('nota: título, enlace al original, imagen para compartir y datos estructur
 test('direcciones del sitio anterior y página inexistente', async ({ request }) => {
   const viejo = await request.get('/gastronomia', { maxRedirects: 0 });
   expect(viejo.status()).toBe(308);
-  expect(viejo.headers().location).toBe('/sobre-mi#gastronomia');
+  // localmente la dirección llega relativa; en Netlify, completa
+  expect(viejo.headers().location).toMatch(/^(https:\/\/[^/]+)?\/sobre-mi#gastronomia$/);
   const inexistente = await request.get('/no-existe-esta-pagina');
   expect(inexistente.status()).toBe(404);
 });

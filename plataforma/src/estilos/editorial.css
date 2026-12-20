@@ -456,7 +456,8 @@
 }
 
 .articulo {
-  padding-top: clamp(32px, 5vw, 72px);
+  /* suma al alto de la cabecera fija (lo que pone .pagina), no lo reemplaza */
+  padding-top: calc(var(--cabecera) + clamp(32px, 5vw, 72px));
 }
 
 .articulo__cabeza {
