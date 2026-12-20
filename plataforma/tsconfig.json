@@ -23,7 +23,6 @@
     "next-env.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
-    "netlify/**/*.mts",
     "tests/**/*.ts",
     "scripts/**/*.ts",
     ".next/types/**/*.ts",

@@ -1,7 +1,7 @@
 # Netlify · ezequielbrunner.com
 #
-# El sitio es la plataforma en Next.js de la carpeta plataforma/: Inicio, Sobre mí, Novedades IA y
-# el panel /admin. Netlify la construye desde ahí. plataforma/netlify.toml repite esta misma
+# El sitio es la plataforma en Next.js de la carpeta plataforma/: Inicio, Publicaciones, Experiencia,
+# Actualidad IA y Trabajá con nosotros. Netlify la construye desde ahí. plataforma/netlify.toml repite esta misma
 # configuración, así da igual cuál de los dos archivos lea Netlify.
 #
 # Los archivos de la raíz (index.html, assets/, _redirects…) son el sitio anterior: quedan como
@@ -22,7 +22,8 @@
   NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
 
-# Adaptador de Next.js para Netlify (rutas del servidor, panel, imágenes para compartir, ISR).
+# Adaptador de Next.js para Netlify (rutas del servidor, redirecciones e ISR: Actualidad y Vacantes
+# se vuelven a leer de la planilla cada 5 minutos).
 # Se declara acá para no depender de la detección automática, que en este proyecto no lo activó.
 [[plugins]]
   package = "@netlify/plugin-nextjs"

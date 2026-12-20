@@ -1,0 +1,34 @@
+[
+  {
+    "id": "puerto-de-palos-casino",
+    "etiqueta": "Puerto de Palos – Casino Central",
+    "nombre": "Puerto de Palos",
+    "sede": "Casino Central",
+    "descripcion": "Gastronomía en el Casino Central de Mar del Plata.",
+    "lugar": "Casino Central, Mar del Plata"
+  },
+  {
+    "id": "puerto-de-palos-puerto",
+    "etiqueta": "Puerto de Palos – Puerto de Mar del Plata",
+    "nombre": "Puerto de Palos",
+    "sede": "Puerto de Mar del Plata",
+    "descripcion": "Sucursal en el Centro Comercial del Puerto.",
+    "lugar": "Centro Comercial del Puerto, Mar del Plata"
+  },
+  {
+    "id": "el-condor",
+    "etiqueta": "El Cóndor Coffee Shop",
+    "nombre": "El Cóndor Coffee Shop",
+    "sede": "Mar del Plata y Balcarce",
+    "descripcion": "Cadena marplatense de cafeterías, desde 1956.",
+    "lugar": "Mar del Plata"
+  },
+  {
+    "id": "bendu-arena",
+    "etiqueta": "Bendu Arena – Sector de barras",
+    "nombre": "Bendu Arena",
+    "sede": "Sector de barras",
+    "descripcion": "Barras para shows y eventos en el estadio del Puerto de Mar del Plata.",
+    "lugar": "Puerto de Mar del Plata"
+  }
+]

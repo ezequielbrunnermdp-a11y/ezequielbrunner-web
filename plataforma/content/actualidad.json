@@ -1,0 +1,58 @@
+[
+  {
+    "fecha": "2026-12-19",
+    "titulo": "Brasil avanza con una ley para regular la inteligencia artificial: estos son los límites que tendrán las empresas",
+    "medio": "Infobae",
+    "url": "https://www.infobae.com/tecno/2026/12/19/brasil-avanza-con-una-ley-para-regular-la-inteligencia-artificial-estos-son-los-limites-que-tendran-las-empresas/",
+    "imagen": null,
+    "tema": "Regulación"
+  },
+  {
+    "fecha": "2026-12-16",
+    "titulo": "El Ministerio de Justicia lanzó la Estrategia de Inteligencia Artificial en la Justicia",
+    "medio": "Infobae",
+    "url": "https://www.infobae.com/judiciales/2026/12/16/el-ministerio-de-justicia-lanzo-la-estrategia-de-inteligencia-artificial-en-la-justicia/",
+    "imagen": null,
+    "tema": "Justicia"
+  },
+  {
+    "fecha": "2026-12-11",
+    "titulo": "Madrid aprueba su ley de inteligencia artificial: marco jurídico pionero para la IA autonómica",
+    "medio": "Moncloa.com",
+    "url": "https://www.moncloa.com/2026/12/11/ley-inteligencia-artificial-madrid-3484846",
+    "imagen": null,
+    "tema": "Regulación"
+  },
+  {
+    "fecha": "2026-12-06",
+    "titulo": "La Justicia avala el despido por usar ChatGPT y tu empresa puede vetarte la IA",
+    "medio": "Qué!",
+    "url": "https://www.que.es/2026/12/06/justicia-avala-despido-usar-chatgpt/",
+    "imagen": null,
+    "tema": "Trabajo"
+  },
+  {
+    "fecha": "2026-11-07",
+    "titulo": "El TSJ de Madrid confirma el despido por inteligencia artificial de una animadora 3D y otra trabajadora de videojuegos",
+    "medio": "Moncloa.com",
+    "url": "https://www.moncloa.com/2026/11/07/tsjm-despido-inteligencia-artificial-videojuegos-3463273",
+    "imagen": null,
+    "tema": "Trabajo"
+  },
+  {
+    "fecha": "2026-09-29",
+    "titulo": "OpenAI es demandada en EE.UU. por presuntamente infringir ley sobre ciberataques",
+    "medio": "La Nación",
+    "url": "https://www.lanacion.com.ar/estados-unidos/openai-es-demandada-en-eeuu-por-presuntamente-infringir-ley-sobre-ciberataques-nid29092026/",
+    "imagen": null,
+    "tema": "Responsabilidad"
+  },
+  {
+    "fecha": "2026-06-25",
+    "titulo": "La Suprema Corte bonaerense busca regular el uso de la IA en Tribunales y abre un proceso de consulta pública",
+    "medio": "Infobae",
+    "url": "https://www.infobae.com/sociedad/2026/06/25/la-suprema-corte-bonaerense-busca-regular-el-uso-de-la-ia-en-tribunales-y-abre-un-proceso-de-consulta-publica/",
+    "imagen": null,
+    "tema": "Justicia"
+  }
+]

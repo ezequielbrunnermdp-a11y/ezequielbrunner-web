@@ -1,0 +1,44 @@
+[
+  {
+    "id": "control-de-franquicias",
+    "nombre": "Control de franquicias",
+    "ambito": "Gastronomía",
+    "estado": "Publicado",
+    "resumen": "Auditorías de calidad operativa desde el celular para una cadena de cafeterías: puntaje ponderado sobre 100 y fotos como respaldo."
+  },
+  {
+    "id": "ranking-de-ventas",
+    "nombre": "Ranking de ventas y asignación de salones",
+    "ambito": "Gastronomía",
+    "estado": "En funcionamiento",
+    "resumen": "Toma las ventas del sistema de gestión, arma un ranking por indicadores y propone qué camarero va a cada salón. La decisión final es del encargado."
+  },
+  {
+    "id": "ventas-y-clima",
+    "nombre": "Inteligencia de ventas y clima",
+    "ambito": "Gestión",
+    "estado": "Prototipo",
+    "resumen": "Compara la facturación con el mismo día del año anterior, el clima, los feriados y la inflación."
+  },
+  {
+    "id": "asistencia-con-qr",
+    "nombre": "Asistencia con QR dinámico",
+    "ambito": "Recursos humanos",
+    "estado": "Prototipo",
+    "resumen": "Registro de entradas y salidas solo dentro del establecimiento, con geolocalización y un código QR firmado que cambia."
+  },
+  {
+    "id": "nexo-ai",
+    "nombre": "NEXO AI",
+    "ambito": "Gestión",
+    "estado": "Prototipo",
+    "resumen": "Convierte chats laborales en tareas, decisiones e incidencias trazables. Nada se registra como hecho sin evidencia y validación humana."
+  },
+  {
+    "id": "juris-ia",
+    "nombre": "JURIS IA",
+    "ambito": "Derecho",
+    "estado": "MVP",
+    "resumen": "Lectura y análisis de expedientes judiciales con inteligencia artificial; cada respuesta cita documento, fecha y página."
+  }
+]

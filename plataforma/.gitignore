@@ -16,5 +16,5 @@ next-env.d.ts
 test-results/
 playwright-report/
 
-# vista previa estática (npm run vista-previa)
-dist-vista-previa/
+# configuración temporal para probar a través de un proxy
+*.tmp.config.ts

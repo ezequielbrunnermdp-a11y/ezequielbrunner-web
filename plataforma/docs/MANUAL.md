@@ -1,144 +1,119 @@
-# Manual del panel
+# Manual: cómo actualizar el sitio
 
-El panel está en **ezequielbrunner.com/admin**. Funciona igual en el celular y en la computadora.
-En el celular conviene agregarlo a la pantalla de inicio (Safari o Chrome → Compartir → «Agregar a
-inicio»): se abre como una app.
+Las noticias y las vacantes se cargan en la planilla **«Sitio web – Actualidad y vacantes»** de
+Google Drive. No hace falta tocar código ni publicar nada en Netlify: el sitio revisa la planilla
+cada 5 minutos. Si la planilla todavía no está conectada, seguí antes `docs/PLANILLA.md`.
 
-Antes de usarlo por primera vez tiene que estar configurado Supabase (`docs/SUPABASE.md`). Si ves
-«configuración pendiente», falta ese paso.
-
----
-
-## Entrar
-
-- **Con contraseña**: correo y contraseña.
-- **Con un enlace al correo**: escribís tu correo y te llega un enlace de un solo uso. Es lo más
-  cómodo en el celular.
-- **Olvidé la contraseña**: te llega un enlace para elegir una nueva.
-
-La sesión queda abierta en ese dispositivo hasta que toques **Salir**. Cambiás la contraseña en
-**Cuenta** (mínimo 12 caracteres).
-
-## Inicio
-
-Un resumen: cuántas notas hay publicadas, programadas y en borrador; cuántas sugerencias nuevas
-esperan; las últimas notas que editaste, y las visitas de los últimos 7 días con las páginas más
-leídas.
+Una regla para las dos pestañas: **no cambies los títulos de la primera fila**. El orden de las
+columnas sí se puede cambiar.
 
 ---
 
-## Novedades IA: escribir una nota
+## Actualidad IA: sumar una noticia
 
-**Novedades IA → Nueva nota.**
+1. Abrí la planilla, pestaña **Actualidad**.
+2. Agregá una fila:
 
-1. **Título** y **bajada** (una o dos oraciones; es lo que se ve al compartir por WhatsApp).
-2. **Texto**. La barra de arriba agrega subtítulos, negrita, cursiva, citas, listas, enlaces y fotos
-   dentro del texto. La pestaña **Ver** muestra cómo queda.
-3. **Clasificación**
-   - **Tipo**: *Noticia comentada* (una novedad con tu lectura), *Análisis* o *Opinión*.
-   - **Categoría** y **etiquetas**.
-   - **Formato** (opcional): Columna, Carta al director, Entrevista…
-4. **Fuente**. En las noticias es obligatoria: nombre del medio y enlace a la información original.
-   Si el borrador se armó con IA, la casilla correspondiente queda marcada y la nota lo aclara al
-   final.
-5. **Imagen y video**
-   - **Foto de portada**: tocá «Subir» y elegí una foto del celular. Se achica sola antes de subir.
-     Completá qué se ve en la foto y, si no es tuya, el crédito. Usá solo fotos con permiso.
-   - Sin foto, la nota usa una de las imágenes de metal de la serie del sitio.
-   - **Video**: pegá el enlace de YouTube o Vimeo.
-6. **Publicada en otro medio**: para cartas y columnas que salieron en un diario. La nota muestra
-   el botón «Leer en…» con el enlace al original.
-7. **Estado**
-   - **Borrador**: no se ve en el sitio.
-   - **Programada**: se publica sola el día y la hora que elijas (hora de Argentina).
-   - **Publicada**: visible. Si dejás la fecha vacía, toma la de ahora. Para cargar una nota vieja
-     podés poner su fecha original, o marcar «No se conoce la fecha original».
-8. **Nota principal**: la pone arriba de todo en Novedades IA y en la portada. Reemplaza a la
-   anterior.
-9. **Guardar** o **Guardar y ver vista previa**. La vista previa muestra la nota exactamente como
-   va a quedar, aunque sea un borrador.
+   | Columna | Qué poner | Ejemplo |
+   | --- | --- | --- |
+   | Fecha | La de la noticia | `20/12/2026` |
+   | Título | El titular del medio | `La Corte activa la IA para agilizar la justicia` |
+   | Medio | Nombre del medio (si queda vacío, el sitio usa el dominio) | `Infobae` |
+   | Enlace | La dirección completa de la nota original | `https://www.infobae.com/…` |
+   | Imagen (opcional) | Dirección de una imagen | vacío |
+   | Tema (opcional) | Una o dos palabras | `Justicia` |
+   | Publicar | `Sí` para mostrarla, `No` para guardarla sin mostrar | `Sí` |
 
-Las notas publicadas aparecen en el sitio en segundos. Las programadas, a los pocos minutos de la
-hora elegida. El RSS y el mapa del sitio para buscadores se actualizan solos.
+3. Listo: aparece en 5 minutos como máximo.
 
-**Dirección de la nota**: se arma sola con el título. Si la cambiás después de publicar, los
-enlaces que ya se compartieron dejan de funcionar.
+Detalles:
 
-### Editar, ocultar o borrar
+- **Imagen**: si la dejás vacía, el sitio usa la imagen que el propio medio prepara para compartir
+  la nota. Si el medio no tiene, muestra el nombre del medio en su lugar.
+- **Orden**: de la más nueva a la más vieja, según la fecha. Si cargás el mismo enlace dos veces,
+  se muestra una sola.
+- **Sacar una noticia**: poné `No` en Publicar o borrá la fila.
+- El sitio solo muestra el titular, el medio y la fecha, con enlace a la nota original. No copies
+  el texto de la nota en la planilla.
 
-En **Novedades IA** está la lista, con filtros por estado y búsqueda. Abrí una nota, cambiá lo que
-quieras y guardá. Para sacarla del sitio sin perderla, pasala a **Borrador**. **Eliminar nota**
-(al final) pide confirmación y no se puede deshacer.
+Una fila sin fecha, sin título o con un enlace incompleto (sin `https://`) no se muestra.
 
----
+## Trabajá con nosotros: vacantes
 
-## Sugerencias: la actualización diaria
+Pestaña **Vacantes**, una fila por búsqueda:
 
-Dos veces por día (9:15 y 18:15, hora de Argentina) el sitio revisa 15 fuentes especializadas en IA,
-tecnología y derecho, y deja lo nuevo en **Sugerencias**: título, medio, fecha, un extracto breve y
-el enlace. **No publica nada por su cuenta.** El botón **Buscar novedades ahora** hace la revisión en
-el momento.
-
-En cada sugerencia:
-
-- **Escribir nota**: crea un borrador con la fuente y el enlace ya cargados.
-- **Borrador con IA** (solo si se configuró la clave de Anthropic): arma un primer borrador a partir
-  del extracto, sin agregar datos que no estén ahí, y deja al final preguntas para que completes tu
-  análisis. Siempre queda como borrador y marcado como asistido por IA.
-- **Descartar**: la saca de la lista.
-
-Una rutina posible: diez minutos por día en el celular, elegir una o dos novedades y escribir qué
-significan para el derecho o para la gestión de empresas. Eso es lo que distingue la sección de un
-agregador de noticias.
-
-**Reglas que conviene respetar siempre**
-
-- No copiar textos de otros medios: resumir con tus palabras, citar entre comillas lo puntual y
-  enlazar la fuente.
-- No publicar como propio un texto generado por IA sin revisarlo y completarlo.
-- Fotos solo con permiso de uso y con crédito.
-
-Las fuentes se agregan o se desactivan en Supabase → **Table Editor → fuentes** (columna `activa`).
-Tienen que ofrecer RSS o Atom.
-
----
-
-## Biografía (Sobre mí)
-
-- **Perfil**: nombre, rol, la biografía (cada párrafo separado por una línea en blanco), los datos
-  breves (una línea por dato, con el formato `Clave: valor`), los enlaces y la foto.
-- **Cronología**: los hitos de la línea de tiempo. «Cuándo» acepta textos como `2024`,
-  `Abril de 2026` o `En curso`. «Orden» define la posición (los números bajos van primero).
-- **Proyectos**: nombre, estado, año, resumen, funciones (una por línea) y tecnología.
-
-Todo lo que se escribe acá aparece en el sitio: solo información real y comprobable. La carrera de
-Abogacía figura como «en curso».
-
-## Publicaciones (doctrina, investigación, ponencias, opinión)
-
-Cada publicación lleva título, tipo, medio o editorial, fecha (`AAAA-MM-DD`, `AAAA-MM` o `AAAA`),
-resumen, enlace y, si querés, el **PDF** (hasta 25 MB). Las de doctrina, investigación y ponencias
-tienen su propia página en el sitio. La casilla **Visible** las muestra u oculta sin borrarlas.
-
-## Menciones y prensa
-
-- **Menciones**: publicaciones de terceros que te mencionan (por ejemplo, un dossier).
-- **Prensa**: notas, entrevistas, reseñas o columnas en medios, con su enlace.
-
-## Categorías
-
-Las categorías de Novedades IA: nombre, descripción y orden. Si borrás una, sus notas quedan sin
-categoría (no se borran).
-
----
-
-## Si algo no anda
-
-| Lo que ves | Qué pasa |
+| Columna | Qué poner |
 | --- | --- |
-| «Configuración pendiente» | Falta conectar Supabase (`docs/SUPABASE.md`). |
-| «Tu cuenta no tiene permiso» | El correo con el que entraste no está en la tabla `administradores`. |
-| «El enlace venció o ya se usó» | Pedí otro enlace; cada uno sirve una sola vez. |
-| La foto no sube | Tiene que ser JPG, PNG, WebP, AVIF o GIF (el iPhone convierte sus fotos a JPG al elegirlas desde el celular). Los PDF, hasta 25 MB. |
-| Un cambio no aparece en el sitio | Revisá que la nota esté **Publicada** y que la fecha no sea futura. Recargá la página. |
-| No llegan sugerencias | La búsqueda automática corre solo en el sitio publicado. Probá «Buscar novedades ahora». |
+| Establecimiento | Elegilo de la lista: `Puerto de Palos – Casino Central`, `Puerto de Palos – Puerto de Mar del Plata`, `El Cóndor Coffee Shop` o `Bendu Arena – Sector de barras` |
+| Puesto | `Barista`, `Bartender`, `Encargado de turno`… |
+| Descripción | Opcional: requisitos o tareas, en una o dos oraciones |
+| Jornada | Opcional: `Completa`, `Part-time`, `Fines de semana`, `Por evento`… |
+| Estado | `Activa`, `Pausada` o `Cerrada` |
+| Fecha | Cuándo se abrió la búsqueda |
+
+- **Publicar**: fila con estado `Activa`.
+- **Actualizar**: editá la fila.
+- **Desactivar**: cambiá el estado a `Pausada` o `Cerrada` (o borrá la fila). Deja de verse en 5
+  minutos.
+
+Si un establecimiento no tiene búsquedas activas, el sitio dice «No hay búsquedas abiertas en este
+momento» y ofrece **Dejar mi CV para próximas búsquedas**.
+
+### Cómo llegan las postulaciones
+
+El botón **Postularme** abre el correo de la persona, dirigido a `rrhhmdpgastronomia@gmail.com`,
+con el asunto ya armado:
+
+- `Postulación · Barista · El Cóndor Coffee Shop`, cuando se postula a una búsqueda.
+- `CV para futuras búsquedas · Bendu Arena – Sector de barras`, cuando deja el CV sin búsqueda abierta.
+
+La persona adjunta su CV y envía. El sitio no guarda ni recibe ningún dato. Para ordenar la
+bandeja de Gmail podés buscar, por ejemplo, `subject:(Postulación "El Cóndor")` y crear un filtro
+con etiqueta por establecimiento.
+
+## Publicaciones, experiencia y perfil
+
+Cambian poco y viven en archivos de `plataforma/content/`, así que se editan en el repositorio:
+
+| Archivo | Qué contiene |
+| --- | --- |
+| `publicaciones.json` | Trabajos propios, prensa y citas (todo con enlace a la fuente) |
+| `trayectoria.json` | La cronología de Experiencia |
+| `proyectos.json` | Tecnología aplicada |
+| `formacion.json` | Estudios |
+| `perfil.json` | Nombre, presentación, facetas y enlaces de contacto |
+| `establecimientos.json` | Los cuatro establecimientos del portal de empleo |
+
+En GitHub: abrí el archivo, tocá el lápiz, editá y elegí **Create a new branch** y **Propose
+changes**. Netlify arma una vista previa del cambio; si se ve bien, uní el *pull request* y se
+publica solo. Si algún dato tiene un error de formato, la publicación falla y el sitio publicado
+queda como estaba.
+
+Una publicación nueva lleva estos campos:
+
+```json
+{
+  "id": "un-identificador-unico",
+  "tipo": "doctrina",
+  "titulo": "Título exacto",
+  "medio": "SAIJ",
+  "pais": "Argentina",
+  "fecha": "2026-12-20",
+  "url": "https://enlace-a-la-publicacion-original",
+  "nota": null,
+  "idioma": "es",
+  "ambito": "derecho"
+}
+```
+
+`tipo` puede ser `doctrina`, `investigacion`, `opinion`, `ponencia`, `prensa` (una nota de un medio
+sobre él) o `cita` (un trabajo de otra persona que lo cita). `ambito` es `derecho` o
+`gastronomia`. Si no se conoce el día, la fecha puede ser `2026-12` o `2026`; si no se conoce,
+`null`. Antes de sumar una mención, comprobá que el enlace abra y que se refiera a él.
+
+## Fotos
+
+Las originales están en `tools/imagenes/fuente/`. Para cambiar una, reemplazá el archivo por otro
+con el mismo nombre y, dentro de `plataforma/`, corré `npm run imagenes`: genera las versiones
+optimizadas en `public/img/`. Conviene que sean fotos horizontales de al menos 1800 px de ancho;
+el sitio las muestra en blanco y negro.

@@ -1,111 +1,119 @@
-// Recorrido básico del sitio público y del panel sin configurar.
+// Prueba de humo del sitio en un navegador real (escritorio y celular).
 import { expect, test, type Page } from '@playwright/test';
 
-/** errores de la consola del navegador durante la prueba (deben ser cero) */
+const PAGINAS = ['/', '/publicaciones', '/experiencia', '/actualidad', '/trabaja-con-nosotros', '/privacidad'];
+
+// La barra de las vistas previas de Netlify no es parte del sitio.
+const ajeno = (texto: string) => /app\.netlify\.com|netlify-cdp|sentry/i.test(texto);
+
 function vigilarErrores(page: Page) {
   const errores: string[] = [];
   page.on('pageerror', (e) => errores.push(e.message));
   page.on('console', (m) => {
-    // En las versiones de prueba, Netlify agrega su barra de comentarios (un marco de
-    // app.netlify.com) y la política de seguridad del sitio la bloquea. En el dominio no existe.
-    if (m.type() === 'error' && !m.text().includes('app.netlify.com')) errores.push(m.text());
+    if (m.type() === 'error' && !ajeno(m.text() + (m.location().url ?? ''))) errores.push(m.text());
   });
   return errores;
 }
 
-const jsonLd = async (page: Page) =>
-  (await page.locator('script[type="application/ld+json"]').allTextContents()).flatMap((t) => {
-    const d = JSON.parse(t);
-    return d['@graph'] ?? [d];
-  });
-
-test('inicio: nombre, frase, navegación y últimas notas', async ({ page }) => {
-  const errores = vigilarErrores(page);
-  await page.goto('/');
-  await expect(page.locator('h1')).toHaveText(/Ezequiel\s+Brunner/i);
-  await expect(page.getByText('Inteligencia artificial, gestión y pensamiento jurídico.').first()).toBeVisible();
-  await expect(page.getByRole('navigation', { name: 'Secciones' }).first()).toBeAttached();
-  await page.mouse.wheel(0, 2400);
-  await expect(page.locator('a[href^="/novedades-ia/"]').first()).toBeAttached();
-  expect(errores).toEqual([]);
-});
-
-test('menos movimiento: la portada queda quieta', async ({ browser }) => {
-  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
-  const page = await ctx.newPage();
-  await page.goto('/');
-  await expect(page.locator('.portada')).toHaveClass(/portada--quieta/);
-  await ctx.close();
-});
-
-test('sobre mí: biografía real y datos de la persona para buscadores', async ({ page }) => {
-  const errores = vigilarErrores(page);
-  await page.goto('/sobre-mi');
-  await expect(page.locator('h1')).toHaveText('Ezequiel Brunner');
-  await expect(page.getByText(/Estudiante de Abogacía/).first()).toBeVisible();
-  const persona = (await jsonLd(page)).find((n) => n['@type'] === 'Person');
-  expect(persona?.name).toBe('Ezequiel Brunner');
-  expect(errores).toEqual([]);
-});
-
-test('novedades: la búsqueda filtra y se puede volver a ver todo', async ({ page }) => {
-  await page.goto('/novedades-ia');
-  const notas = page.locator('main a[href^="/novedades-ia/"]:not([href*="/categoria/"])');
-  const total = await notas.count();
-  expect(total).toBeGreaterThan(0);
-  await page.locator('#buscar-notas').fill('caja negra');
-  await expect(page.locator('.tipos__resultado')).toHaveText(/\d+ resultados?/);
-  await page.locator('#buscar-notas').fill('xqzw palabra que no existe');
-  await expect(page.getByText(/Sin resultados para/)).toBeVisible();
-  await page.getByRole('button', { name: 'Ver todas' }).click();
-  await expect(page.locator('#buscar-notas')).toHaveValue('');
-});
-
-test('nota: título, enlace al original, imagen para compartir y datos estructurados', async ({ page, request }) => {
-  const errores = vigilarErrores(page);
-  await page.goto('/novedades-ia/la-caja-negra-de-la-ia');
-  await expect(page.locator('h1')).toHaveText('La caja negra de la IA');
-  const original = page.getByRole('link', { name: /Leer en El Periódico/ });
-  await expect(original).toHaveAttribute('href', /^https:\/\//);
-  await expect(original).toHaveAttribute('target', '_blank');
-
-  const imagen = await page.locator('meta[property="og:image"]').getAttribute('content');
-  expect(imagen).toMatch(/\/novedades-ia\/la-caja-negra-de-la-ia\/imagen\.png$/);
-  const respuesta = await request.get(new URL(imagen!).pathname);
-  expect(respuesta.status()).toBe(200);
-  expect(respuesta.headers()['content-type']).toBe('image/png');
-
-  const nodos = await jsonLd(page);
-  expect(nodos.some((n) => n['@type'] === 'OpinionNewsArticle' && n.headline === 'La caja negra de la IA')).toBe(true);
-  expect(nodos.some((n) => n['@type'] === 'BreadcrumbList')).toBe(true);
-  expect(errores).toEqual([]);
-});
-
-test('direcciones del sitio anterior y página inexistente', async ({ request }) => {
-  const viejo = await request.get('/gastronomia', { maxRedirects: 0 });
-  expect(viejo.status()).toBe(308);
-  // localmente la dirección llega relativa; en Netlify, completa
-  expect(viejo.headers().location).toMatch(/^(https:\/\/[^/]+)?\/sobre-mi#gastronomia$/);
-  const inexistente = await request.get('/no-existe-esta-pagina');
-  expect(inexistente.status()).toBe(404);
-});
-
-test('panel sin base de datos: lo dice, sin simular nada', async ({ page }) => {
-  const respuesta = await page.goto('/admin');
-  // con Supabase configurado, /admin lleva a «Entrar»; sin configurar, avisa
-  if (page.url().includes('/admin/entrar')) {
-    await expect(page.locator('h1')).toHaveText('Entrar');
-  } else {
+for (const ruta of PAGINAS) {
+  test(`${ruta} carga completa, sin errores ni desborde lateral`, async ({ page }) => {
+    const errores = vigilarErrores(page);
+    const respuesta = await page.goto(ruta);
     expect(respuesta?.status()).toBe(200);
-    await expect(page.getByRole('heading', { name: /falta conectarlo a la base de datos/ })).toBeVisible();
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('header .marca')).toBeVisible();
+    await expect(page.locator('footer')).toContainText('Ezequiel Brunner');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const desborde = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(desborde).toBeLessThanOrEqual(0);
+    expect(errores).toEqual([]);
+  });
+}
+
+test('la portada presenta a la persona sin ofrecer servicios', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toContainText('Ezequiel');
+  await expect(page.locator('h1')).toContainText('Brunner');
+  const texto = (await page.locator('main').innerText()).toLowerCase();
+  for (const palabra of ['contratar', 'presupuesto', 'consultoría', 'asesoramiento legal', 'abogado especialista']) {
+    expect(texto).not.toContain(palabra);
   }
-  expect(respuesta?.headers()['x-robots-tag']).toContain('noindex');
 });
 
-test('celular: barra de secciones abajo', async ({ page, isMobile }) => {
+test('una dirección inexistente muestra la página 404', async ({ page }) => {
+  const respuesta = await page.goto('/no-existe-esta-pagina');
+  expect(respuesta?.status()).toBe(404);
+  await expect(page.locator('h1')).toHaveText('Esta página no existe.');
+});
+
+test('las direcciones del sitio anterior llevan a la sección nueva', async ({ request }) => {
+  const casos: [string, string][] = [
+    ['/novedades-ia', '/actualidad'],
+    ['/novedades-ia/una-nota-vieja', '/publicaciones'],
+    ['/gastronomia', '/experiencia'],
+    ['/trayectoria.html', '/experiencia'],
+    ['/inteligencia-artificial', '/publicaciones'],
+    ['/og.png', '/opengraph-image.jpg'],
+  ];
+  for (const [desde, hacia] of casos) {
+    const r = await request.get(desde, { maxRedirects: 0 });
+    expect(r.status(), desde).toBe(308);
+    // Netlify devuelve la dirección completa; el servidor local, solo la ruta
+    expect(new URL(r.headers().location, 'http://x').pathname, desde).toBe(hacia);
+  }
+});
+
+test('el filtro de publicaciones muestra solo el tipo elegido', async ({ page }) => {
+  await page.goto('/publicaciones');
+  const filas = page.locator('.obra');
+  const todas = await filas.count();
+  expect(todas).toBeGreaterThan(10);
+  const prensa = page.locator('.filtro__opcion', { hasText: 'Prensa' });
+  await prensa.click();
+  await expect(prensa).toHaveAttribute('aria-pressed', 'true');
+  const tipos = await page.locator('.obra__tipo').allTextContents();
+  expect(tipos.length).toBeGreaterThan(0);
+  expect(tipos.length).toBeLessThan(todas);
+  expect(new Set(tipos.map((t) => t.trim()))).toEqual(new Set(['Prensa']));
+  // cada publicación abre la fuente original en otra pestaña
+  const enlace = page.locator('.obra__enlace').first();
+  await expect(enlace).toHaveAttribute('target', '_blank');
+  await expect(enlace).toHaveAttribute('href', /^https:\/\//);
+});
+
+test('cada establecimiento permite enviar el CV con el asunto armado', async ({ page }) => {
+  await page.goto('/trabaja-con-nosotros');
+  for (const nombre of ['Casino Central', 'Puerto de Mar del Plata', 'El Cóndor', 'Bendu Arena']) {
+    const seccion = page.locator('section.local', { hasText: nombre }).first();
+    await expect(seccion).toBeVisible();
+    const href = await seccion.locator('a[href^="mailto:"]').first().getAttribute('href');
+    expect(href).toMatch(/^mailto:rrhhmdpgastronomia@gmail\.com\?subject=/);
+    expect(decodeURIComponent(href!)).toContain(nombre);
+  }
+});
+
+test('el menú del celular abre, enlaza y se cierra con Escape', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'solo en celular');
-  await page.goto('/sobre-mi');
-  const barra = page.locator('nav.pestanas');
-  await expect(barra).toBeVisible();
-  await expect(barra.getByRole('link')).toHaveCount(3);
+  await page.goto('/');
+  const boton = page.locator('.boton-menu');
+  await boton.click();
+  await expect(boton).toHaveAttribute('aria-expanded', 'true');
+  const menu = page.locator('#menu');
+  await expect(menu.getByRole('link', { name: 'Actualidad IA' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(boton).toHaveAttribute('aria-expanded', 'false');
+  await boton.click();
+  await menu.getByRole('link', { name: 'Trabajá con nosotros' }).click();
+  await expect(page).toHaveURL(/\/trabaja-con-nosotros$/);
+  await expect(page.locator('h1')).toContainText('Trabajá con nosotros');
+});
+
+test('las imágenes propias cargan', async ({ page }) => {
+  await page.goto('/experiencia');
+  const fotos = page.locator('main picture img');
+  expect(await fotos.count()).toBeGreaterThan(0);
+  for (const img of await fotos.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+  }
 });
